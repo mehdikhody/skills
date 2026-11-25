@@ -1,17 +1,17 @@
 # Graph Report - skills  (2026-11-25)
 
 ## Corpus Check
-- 19 files · ~9,849 words
+- 19 files · ~10,598 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
-- 94 nodes · 88 edges · 15 communities (10 shown, 5 thin omitted)
+- 95 nodes · 89 edges · 15 communities (10 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `47630200`
+- Built from commit: `0b76ec5e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,9 +33,9 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Setup SvelteKit` - 10 edges
-2. `Setup project` - 9 edges
-3. `Setup Tauri` - 9 edges
-4. `Architecture: strict layering` - 9 edges
+2. `Architecture: strict layering` - 10 edges
+3. `Setup project` - 9 edges
+4. `Setup Tauri` - 9 edges
 5. `Svelte frontend standards` - 7 edges
 6. `Working standards` - 6 edges
 7. `Domain Docs` - 5 edges
@@ -57,8 +57,8 @@ Cohesion: 0.18
 Nodes (10): 1. Base setup (`setup-project`), 2. Create the SvelteKit app (`sv create`), 3. Add-ons (`sv add`), 4. Svelte & SvelteKit standards skills, 5. `shadcn-svelte` and Persian font, 6. Minimal architecture wiring, 7. Checks and commits, 8. Report (+2 more)
 
 ### Community 2 - "Architecture: strict layering"
-Cohesion: 0.20
-Nodes (10): 1. Schema layer — `#lib/schema/*.schema.ts`, 2. DB schema layer — `#lib/server/db/schema/*.schema.ts`, 3. Query layer — `#lib/server/db/query/*.query.ts`, 4. Service layer — `#lib/server/services/*.service.ts`, 5. Remote layer — `*.remote.ts`, 6. Permissions layer — `#lib/permissions.ts` (when roles are used), Architecture: strict layering, `#lib/server/logger.ts` (+2 more)
+Cohesion: 0.18
+Nodes (11): 1. Schema layer — `#lib/schema/*.schema.ts`, 2. DB schema layer — `#lib/server/db/schema/*.schema.ts`, 3. Query layer — `#lib/server/db/query/*.query.ts`, 4. Service layer — `#lib/server/services/*.service.ts`, 5. Remote layer — `*.remote.ts`, 6. Permissions layer — `#lib/permissions.ts` (when roles are used), Architecture: strict layering, `#lib/server/events.ts` (+3 more)
 
 ### Community 3 - "Setup project"
 Cohesion: 0.20
@@ -95,4 +95,4 @@ Nodes (5): Agent skills, Domain docs, graphify, Issue tracker, Triage labels
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture: strict layering` connect `Architecture: strict layering` to `README.md`?**
-  _High betweenness centrality (0.126) - this node is a cross-community bridge._
+  _High betweenness centrality (0.138) - this node is a cross-community bridge._

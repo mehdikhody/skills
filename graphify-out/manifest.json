@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "skills/setup-sveltekit/SKILL.md": {
-    "mtime": 1795465376.7932744,
-    "seen": 1795466220.9594588,
-    "ast_hash": "9eb2a7d4c7352ed79c5cf19a6f3c2055",
+    "mtime": 1795609216.081426,
+    "seen": 1795610372.8308678,
+    "ast_hash": "7eb8a72534c52d69edb2be87ba3485a0",
     "semantic_hash": ""
   },
   "skills/setup-tauri/SKILL.md": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "skills/sveltekit-standards/SKILL.md": {
-    "mtime": 1795606131.315469,
-    "seen": 1795606136.3431573,
-    "ast_hash": "468c2eb786eb324f258610331399a38e",
+    "mtime": 1795609216.654191,
+    "seen": 1795610372.8308709,
+    "ast_hash": "4639f9e34d45ce28d1057ec28c51678b",
     "semantic_hash": ""
   }
 }

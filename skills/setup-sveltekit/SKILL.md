@@ -87,8 +87,8 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
 
 1. **Libraries:**
    ```sh
-   npm i neverthrow zod winston chalk lodash
-   npm i -D @types/lodash
+   npm i neverthrow zod pino rotating-file-stream
+   npm i -D pino-pretty
    ```
    *(Install `@casl/ability` later if/when the project adds roles.)*
 2. **Subpath imports** in `package.json` `"imports"` (next to `#lib` / `#lib/*`):

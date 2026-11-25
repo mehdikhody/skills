@@ -20,7 +20,7 @@ When adding or configuring backend capabilities in a SvelteKit project:
   - Database (when used): `npx sv add "drizzle=database:postgresql+postgresql:postgres.js+docker:no"`, `"drizzle=database:mysql+mysql:mysql2+docker:no"`, or `"drizzle=database:sqlite+sqlite:better-sqlite3"`
   - Auth (when used): `npx sv add "better-auth=demo:none"`
 - **Core libraries**:
-  - Always: `npm i neverthrow zod winston chalk lodash` and `npm i -D @types/lodash`
+  - Always: `npm i neverthrow zod pino rotating-file-stream` and `npm i -D pino-pretty`
   - With roles/permissions (hard-coded or database): `npm i @casl/ability`
 - **Subpath imports in `package.json` `"imports"`** (always imported with the `.ts` file extension):
   ```json
@@ -38,7 +38,7 @@ When adding or configuring backend capabilities in a SvelteKit project:
 
 Code always flows: **Remote → Service → Query → DB**. Never skip a layer (e.g. a remote function must not call a Query directly).
 
-- **Hooks**: `src/hooks.server.ts` only composes hooks with `sequence(...)`. Each hook is a named `Handle` export in its own file, `#lib/server/hooks/<name>.hook.ts` (`ParaglideHook`, `AuthHook`, …). Put new request-level logic in a new hook file, not inline in `hooks.server.ts`.
+- **Hooks**: `src/hooks.server.ts` only composes hooks with `sequence(...)`. Each hook is a named `Handle` export in its own file, `#lib/server/hooks/<name>.hook.ts` (`LoggingHook`, `ParaglideHook`, `AuthHook`, …). `LoggingHook` always runs first. `handleError` is `ErrorHook` from `#lib/server/hooks/error.hook.ts`. Put new request-level logic in a new hook file, not inline in `hooks.server.ts`.
 - **Tables (when using Drizzle)**: one file per table in `#lib/server/db/schema/<name>.schema.ts`, all relations in `relations.schema.ts`, and every file re-exported from `schema/index.ts`. `drizzle.config.ts` sets `schema: './src/lib/server/db/schema'` so it reads the whole folder.
 - **`better-auth` (when using auth)**:
   - `better-auth`'s tables (`UserTable`, `SessionTable`, `AccountTable`, `VerificationTable`, `TwoFactorTable`) are the project's own hand-written files, mapped in `#lib/server/auth.ts` (`drizzleAdapter(db, { schema: { user: UserTable, … } })`). Never run `auth generate` into them. When a `better-auth` plugin needs new columns or tables, add them by hand, using `npx auth generate --output tmp-auth.schema.ts` only as a reference, then delete that temporary file.
@@ -48,134 +48,116 @@ Code always flows: **Remote → Service → Query → DB**. Never skip a layer (
 
 ### `#lib/server/logger.ts`
 
-Requires `winston`, `chalk`, and `lodash` (`@types/lodash`), plus `logs/` in `.gitignore`:
+Requires `pino` and `rotating-file-stream` (`pino-pretty` as a dev dependency), `logs/` in `.gitignore`, and an optional `LOG_LEVEL` in `src/env.ts` (`trace` … `fatal`, or `silent`). Writes JSON lines to `logs/app.log` and `logs/error.log` (errors only), rotated daily (UTC) or past 20 MB, gzipped, 30 kept. Dev adds a colored `pino-pretty` console at `debug`; production writes the files only, at `info`; Vitest is silent.
 
 ```ts
-import type { Logger } from 'winston';
-import util from 'node:util';
-import chalk from 'chalk';
-import _ from 'lodash';
-import winston from 'winston';
+import type { Level, Logger, LoggerOptions, StreamEntry } from 'pino';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { dev } from '$app/env';
+import { LOG_LEVEL } from '$app/env/private';
+import pino from 'pino';
+import { createStream } from 'rotating-file-stream';
 
+export type LogStore = { requestId: string; userId?: string };
+
+/** Per-request log context: `LoggingHook` opens it, `AuthHook` adds `userId`. */
+export const LogContext = new AsyncLocalStorage<LogStore>();
+
+const REDACT_KEYS = [
+	'password',
+	'code',
+	'otp',
+	'token',
+	'accessToken',
+	'refreshToken',
+	'secret',
+	'apiKey',
+	'authorization',
+	'cookie',
+	'["set-cookie"]'
+];
+
+const nested = (key: string) => (key.startsWith('[') ? `*${key}` : `*.${key}`);
+
+export const logOptions: LoggerOptions = {
+	base: null,
+	timestamp: pino.stdTimeFunctions.isoTime,
+	formatters: { level: (label) => ({ level: label }) },
+	serializers: { err: pino.stdSerializers.err },
+	redact: { paths: REDACT_KEYS.flatMap((key) => [key, nested(key)]), censor: '[REDACTED]' },
+	mixin: () => LogContext.getStore() ?? {}
+};
+
+const fileStream = (name: string) =>
+	createStream(
+		(rotated) =>
+			rotated
+				? `${name}-${rotated.time.toISOString().slice(0, 10)}-${rotated.index}.log.gz`
+				: `${name}.log`,
+		{
+			path: 'logs',
+			interval: '1d',
+			intervalBoundary: true,
+			intervalUTC: true,
+			size: '20M',
+			compress: 'gzip',
+			maxFiles: 30
+		}
+	);
+
+const createRoot = async (): Promise<Logger> => {
+	if (process.env.VITEST) return pino({ ...logOptions, level: 'silent' });
+
+	const level = (LOG_LEVEL ?? (dev ? 'debug' : 'info')) as Level;
+	const streams: StreamEntry[] = [
+		{ level, stream: fileStream('app') },
+		{ level: 'error', stream: fileStream('error') }
+	];
+	if (dev) {
+		const { default: pretty } = await import('pino-pretty');
+		streams.push({ level, stream: pretty({ colorize: true }) });
+	}
+	return pino({ ...logOptions, level }, pino.multistream(streams));
+};
+
+const root = await createRoot();
 const loggers = new Map<string, Logger>();
 
-const SPLAT = Symbol.for('splat');
-
-type AxiosLikeError = {
-	isAxiosError: true;
-	message: string;
-	config?: { method?: string; url?: string; baseURL?: string };
-	response?: { status?: number };
-};
-
-const isAxiosError = (arg: unknown): arg is AxiosLikeError =>
-	typeof arg === 'object' && arg !== null && (arg as AxiosLikeError).isAxiosError === true;
-
-/**
- * A full axios error dump carries the request's `Authorization` header (the
- * panel's bearer token) and the whole URL, which for bulk lookups is kilobytes
- * of query string. Keep just the status, method and path.
- */
-const formatAxiosError = (error: AxiosLikeError) => {
-	const method = error.config?.method?.toUpperCase() ?? 'REQUEST';
-	let path = error.config?.url ?? '';
-	try {
-		path = new URL(path, error.config?.baseURL).pathname;
-	} catch {
-		path = path.split('?')[0];
-	}
-	const status = error.response?.status ?? 'no response';
-	return `AxiosError ${status}: ${method} ${path} — ${error.message}`;
-};
-
-/**
- * `Log.info('foo:', bar, 'baz:', qux)` is used console.log-style throughout
- * this codebase, but winston only ever reads `info.message` (the first
- * argument) — every argument after it is stashed under the splat symbol and
- * silently dropped unless something appends it back. This joins them in,
- * the same way `console.log` would.
- */
-const joinSplatArgs = winston.format((info) => {
-	const splatArgs = info[SPLAT] as unknown[] | undefined;
-	if (splatArgs?.length) {
-		const rest = splatArgs.map((arg) => {
-			if (typeof arg === 'string') return arg;
-			if (isAxiosError(arg)) return formatAxiosError(arg);
-			return util.inspect(arg, { depth: 4, colors: false });
-		});
-		info.message = [info.message, ...rest].join(' ');
-	}
-	return info;
-});
-
-const colorize = (level: string, message: string) => {
-	const colors = {
-		info: 'blue',
-		error: 'red',
-		warn: 'yellow',
-		debug: 'cyan',
-		verbose: 'white',
-		http: 'magenta',
-		silly: 'gray'
-	};
-
-	const color = colors[level as keyof typeof colors] || 'white';
-	const colorFn = _.get(chalk, color, chalk.white);
-	return colorFn(message);
-};
-
-const createConsoleTransport = () => {
-	return new winston.transports.Console({
-		level: process.env.LOG_LEVEL || 'silly',
-		format: winston.format.combine(
-			joinSplatArgs(),
-			winston.format.timestamp({
-				format: 'h:mm:ss A'
-			}),
-			winston.format.printf(({ timestamp, level, label, message }) => {
-				timestamp = chalk.gray(timestamp);
-				message = level === 'error' ? chalk.red(message) : message;
-				label = chalk.bold.cyan(`[${label}]`);
-				level = colorize(level, `[${level.toUpperCase()}]`);
-				return `${timestamp} ${label}${level}: ${message}`;
-			})
-		)
-	});
-};
-
-const createFileTransport = (name: string) => {
-	return new winston.transports.File({
-		level: 'info',
-		filename: `logs/${_.kebabCase(name)}.log`,
-		maxsize: 1000000,
-		maxFiles: 1,
-		format: winston.format.combine(
-			joinSplatArgs(),
-			winston.format.simple(),
-			winston.format.timestamp({ format: 'YYYY-MM-DD HH:m:s' }),
-			winston.format.printf(({ timestamp, level, message }) => {
-				return `[${timestamp}][${level}]: ${message}`;
-			})
-		)
-	});
-};
-
 export const createLogger = (name: string) => {
-	if (loggers.get(name)) {
-		return loggers.get(name)!;
+	let logger = loggers.get(name);
+	if (!logger) {
+		logger = root.child({ logger: name });
+		loggers.set(name, logger);
 	}
-
-	const logger = winston.createLogger({
-		format: winston.format.label({ label: name }),
-		transports: [
-			// prettier-ignore
-			createConsoleTransport(),
-			createFileTransport(name)
-		]
-	});
-
-	loggers.set(name, logger);
 	return logger;
+};
+```
+
+Call it the pino way, data first, then a constant message: `Log.info({ id, clinicId }, 'Room created')`, `Log.error({ err: error }, 'Error while finding post')`. Errors always go under `err`. Never interpolate values into the message, and put secrets under one of the redacted keys so they never reach the files. `requestId` and `userId` are stamped on every line by the context, so don't pass the caller's own id.
+
+### `#lib/server/hooks/logging.hook.ts` and `error.hook.ts`
+
+`LoggingHook` runs first in `sequence(...)`. `AuthHook` writes `userId` into `LogContext.getStore()` once the session is resolved. `hooks.server.ts` exports `handleError = ErrorHook`, and `App.Error` gains `requestId?: string` so the root `+error.svelte` can show a short reference.
+
+```ts
+// logging.hook.ts
+export const LoggingHook: Handle = async ({ event, resolve }) => {
+	const requestId = crypto.randomUUID();
+	const response = await LogContext.run({ requestId }, () => resolve(event));
+	response.headers.set('x-request-id', requestId);
+	return response;
+};
+
+// error.hook.ts
+const Log = createLogger('hook:error');
+
+export const ErrorHook: HandleServerError = (caught) => {
+	const route = caught.event.route.id;
+	if (caught.kind === 'unknown') Log.error({ err: caught.error, route }, 'unexpected error');
+	if (caught.kind === 'validation') {
+		Log.warn({ issues: caught.issues, remote: caught.remote, route }, 'remote validation failed');
+	}
+	return { requestId: LogContext.getStore()?.requestId };
 };
 ```
 
@@ -236,7 +218,7 @@ export const Events = {
 	emit: <T extends Topic>(topic: T, payload: AppEvents[T]) => {
 		db.$client
 			.notify(CHANNEL, JSON.stringify({ topic, payload }))
-			.catch((error) => Log.error('Error while emitting event:', topic, error));
+			.catch((error) => Log.error({ topic, err: error }, 'Error while emitting event'));
 	},
 	// The listener is attached on this call, so subscribe before the first read.
 	subscribe: <T extends Topic>(topic: T) => {
@@ -247,7 +229,7 @@ export const Events = {
 			})
 			.catch((error) => {
 				listening = undefined;
-				Log.error('Error while listening for events:', error);
+				Log.error({ err: error }, 'Error while listening for events');
 			});
 		return on(emitter, topic) as AsyncIterableIterator<[AppEvents[T]]>;
 	}
@@ -383,7 +365,7 @@ export const PostQuery = {
 			if (!post) return err('POST_NOT_FOUND' as const);
 			return ok(post);
 		} catch (error) {
-			Log.error('Error while finding post:', error);
+			Log.error({ err: error }, 'Error while finding post');
 			return err('DB_ERROR' as const);
 		}
 	}
@@ -406,7 +388,7 @@ Auth, permissions (or ownership checks when roles are not used), and cross-entit
      - With permissions: `if (!permissions.can('update', subject('post', result.value))) return err('FORBIDDEN' as const);`
      - Without permissions: `if (result.value.authorId !== user.id) return err('FORBIDDEN' as const);`
   5. Perform the mutation via `XQuery`
-  6. `Log.info('X did thing:', id, ...)` on success
+  6. `Log.info({ id, ... }, 'X did thing')` on success
   7. `Events.emit('x.changed', { id })` after any write a live query may show
   8. `return ok(value)`
 - Same JSDoc convention as the Query layer (see above).
@@ -446,7 +428,7 @@ export const PostService = {
 		const updated = await PostQuery.update(id, changes);
 		if (updated.isErr()) return err(updated.error);
 
-		Log.info('Post updated:', id, 'by', user.id);
+		Log.info({ id }, 'Post updated');
 		Events.emit('post.changed', { id });
 		return ok(updated.value);
 	}
@@ -503,7 +485,7 @@ Refresh, optimistic updates and failures:
 - Live queries need nothing from the handler: the Service's change event updates every open stream, the writer's included.
 - Use `.updates(q.withOverride(...))` (optimistic UI) only for low-risk toggles and reorders. Never use it for money or for audited or frozen data.
 - A query maps `FORBIDDEN` to `error(403)`. A `<svelte:boundary>` around each independent section renders the forbidden or empty state in its `failed` snippet. The app shell has one boundary for the page skeleton and generic failures.
-- Schema-level validation failures (a stale client or tampering) go through the `handleError` hook with `kind: 'validation'`. Log the issues there and return a generic message. Field errors users should see come from `form()` issues and `invalid()`.
+- Schema-level validation failures (a stale client or tampering) go through the `handleError` hook (`ErrorHook`) with `kind: 'validation'`. It logs the issues at `warn` and returns the default safe message with the `requestId`. Field errors users should see come from `form()` issues and `invalid()`.
 - Pass route params (ids, slugs, filters) as validated arguments. Queries can't read `event.params` or `event.url`. In `form()` and `command()` those describe the calling page, so never authorize with them.
 
 Conventions:
@@ -612,7 +594,7 @@ type Permissions = MongoAbility<
 - No classes, no default exports — every module exports one plain object of functions.
 - Error handling: neverthrow (`ok`/`err`) everywhere except the Remote layer, where `Result` is converted to `error(status, message)`.
 - Error codes are `'SCREAMING_SNAKE_CASE' as const` string literals, not custom Error subclasses.
-- Logging: one `const Log = createLogger('layer:name');` per file. `.info` for successful mutations, `.warn` for invalid/rejected input, `.error` for caught exceptions, `.verbose` for expected/handled failures (e.g. signature validation failure).
+- Logging: one `const Log = createLogger('layer:name');` per file, called pino-style: `Log.info({ fields }, 'Constant message')`, errors under `err`. `.fatal` for boot failures, `.error` for caught exceptions, `.warn` for invalid/rejected input, `.info` for successful mutations, `.debug` for expected/handled failures (e.g. signature validation failure). Log an error once, where it is caught, not again in each layer that passes it on. Phone numbers and names may be logged; secrets (`password`, `code`, `otp`, tokens, `secret`, `apiKey`, `authorization`, cookies) are redacted by key.
 - IDs:
   - PostgreSQL: `better-auth` user IDs are `text`; other entities use `uuid` strings.
   - MySQL: `better-auth` user IDs are `varchar(36)`; other entities use `crypto.randomUUID()` strings in `varchar(36)`.

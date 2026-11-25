@@ -407,9 +407,26 @@ Where each remote function lives:
 - A remote used in one place (`form`, `query` or `command`) goes in that route's directory, named after the route: `src/routes/auth/login/login.remote.ts`.
 - A remote used in more than one place (several routes, or a shared component) goes in `#lib/remotes/<entity>.remote.ts`. When a second place starts using a route's remote, move it there.
 
+Which function to use:
+
+- **Reads: `query(schema, handler)`**, awaited in components. Each piece of page data is its own query. Don't use `+page.server.ts` loads. A `+layout.server.ts` load is only for resolving the session or tenant and redirecting.
+- **Forms: `form(schema, handler)`.** Every `<form>` that writes spreads a `form()` remote. It uses `fields.*.as()`, `issues()`, `invalid()` for business-rule errors, client `preflight(schema)`, and `_`-prefixed names for sensitive fields (`_password`). Filter and search controls write nothing, so they bind their state to the query's arguments instead.
+- **Other writes: `command(schema, handler)`**, only for actions with no form (a row toggle, a drag reorder, sign-out). Never `redirect()` in a command. Use `error(401)` or `error(403)`, or return a target for the client.
+- **Live data: `query.live(schema, async function* (args) {...})`.** It calls a Service that authorizes when the stream opens and yields freshly read data on each change event. Don't add SSE or WebSocket `+server.ts` endpoints.
+- **Per-row lookups: `query.batch`**, whenever a list renders a per-row component that would call the same query n times.
+- **No `prerender()`** for anything private, because prerendered results are public static files.
+
+Refresh, optimistic updates and failures:
+
+- After a successful write, the `form()` or `command()` handler calls `.refresh()` or `.set()` on exactly the queries it changed, so the new data rides back in the same response. Never use `invalidateAll()` or `invalidate()`, and don't rely on `form()`'s default invalidate-everything.
+- Use `.updates(q.withOverride(...))` (optimistic UI) only for low-risk toggles and reorders. Never use it for money or for audited or frozen data.
+- A query maps `FORBIDDEN` to `error(403)`. A `<svelte:boundary>` around each independent section renders the forbidden or empty state in its `failed` snippet. The app shell has one boundary for the page skeleton and generic failures.
+- Schema-level validation failures (a stale client or tampering) go through the `handleError` hook with `kind: 'validation'`. Log the issues there and return a generic message. Field errors users should see come from `form()` issues and `invalid()`.
+- Pass route params (ids, slugs, filters) as validated arguments. Queries can't read `event.params` or `event.url`. In `form()` and `command()` those describe the calling page, so never authorize with them.
+
 Conventions:
 
-- `query(schema, handler)` for reads, `command(schema, handler)` for writes, `form(schema, handler)` for forms. First arg is a Zod schema (inline `z.object({...})` or a bare `z.uuid()` etc).
+- The first argument is a Zod schema (an inline `z.object({...})`, or a bare `z.uuid()` and the like). Schemas live in `#lib/schema`, because `.remote.ts` files can't export them.
 - `const event = getRequestEvent();` as the first line of the handler.
 - Call into the **Service** layer only.
 - **Route guards do not protect remote functions.** Anything that keys off `event.route.id` is unreliable for a remote call, where the route is derived from a client-supplied header. Every remote function is a publicly reachable endpoint and must authorize itself through the Service layer — including the ones used only by admin pages.
@@ -435,6 +452,18 @@ export const updatePost = command(PostUpdateSchema, async (payload) => {
 		error(500, 'Internal Server Error');
 	}
 
+	return result.value;
+});
+
+export const createPost = form(PostCreateSchema, async (payload) => {
+	const event = getRequestEvent();
+	const result = await PostService.create(event, payload);
+	if (result.isErr()) {
+		if (result.error === 'FORBIDDEN') error(403, 'Forbidden');
+		error(500, 'Internal Server Error');
+	}
+
+	void listPosts({ authorId: result.value.authorId }).refresh();
 	return result.value;
 });
 ```
@@ -486,5 +515,6 @@ type Permissions = MongoAbility<
 - Don't call the Query layer directly from the Remote layer — always go through a Service.
 - Don't call `error()` from anywhere except the Remote layer.
 - Don't put a remote in `#lib/remotes` while only one route uses it; keep it in that route's directory.
+- Don't load page data in `+page.server.ts`, call `invalidateAll()` or `invalidate()`, or submit a writing form through `onsubmit` plus `command()`.
 - Don't swallow errors — always `return err(...)` and log via `Log`.
 - Don't use classes or default exports.

@@ -1,6 +1,6 @@
 ---
 name: sveltekit-standards
-description: "Full-stack and backend working standards for SvelteKit 3 apps across any agent harness or model. Extends svelte-standards and standards with backend sv add-ons (drizzle, better-auth, adapter-node, remoteFunctions), subpath imports (#lib/*, #db, #db/*, #services/*), composed hooks, one-file-per-table Drizzle schema, server-only better-auth flows, CASL permissions, and strict 6-layer architecture (Remote -> Service -> Query -> DB). Read before writing, editing, or reviewing any SvelteKit code."
+description: "Full-stack and backend working standards for SvelteKit 3 apps across any agent harness or model. Extends svelte-standards and standards with backend sv add-ons (drizzle, better-auth, adapter-node, remoteFunctions), subpath imports (#lib/*, #db, #db/*, #services/*), composed hooks, form() for every form, query.live with a change-event bus for live data, one-file-per-table Drizzle schema, server-only better-auth flows, CASL permissions, and strict 6-layer architecture (Remote -> Service -> Query -> DB). Read before writing, editing, or reviewing any SvelteKit code."
 ---
 
 # SvelteKit architecture & backend standards
@@ -44,7 +44,7 @@ Code always flows: **Remote → Service → Query → DB**. Never skip a layer (
   - `better-auth`'s tables (`UserTable`, `SessionTable`, `AccountTable`, `VerificationTable`, `TwoFactorTable`) are the project's own hand-written files, mapped in `#lib/server/auth.ts` (`drizzleAdapter(db, { schema: { user: UserTable, … } })`). Never run `auth generate` into them. When a `better-auth` plugin needs new columns or tables, add them by hand, using `npx auth generate --output tmp-auth.schema.ts` only as a reference, then delete that temporary file.
   - Sign-in flows run on the server only: route remotes (`src/routes/auth/login/login.remote.ts`, plus `register/` and `reset-password/` where the sign-in method has them) → `AuthService` (`#services/auth.service.ts`) → `auth.api.*`. `AuthService` maps `better-auth`'s error codes to the app's own. Components never call `better-auth` directly. Permission decisions load the user row through `AuthService.getCurrentUser` instead of trusting the session copy.
   - SMS (for phone auth flows) goes through `SmsService` (`#services/sms.service.ts`): `send` for free text, `sendPattern` for approved templates, `sendOtp` for verification codes (FarazSMS once `FARAZSMS_API_KEY` and `FARAZSMS_LINE_NUMBER` are set, otherwise logs to the server console in dev).
-- **Shared helpers** (`#lib/server/logger.ts` and `#lib/server/pagination.ts`), created when first needed:
+- **Shared helpers** (`#lib/server/logger.ts`, `#lib/server/pagination.ts` and `#lib/server/events.ts`), created when first needed:
 
 ### `#lib/server/logger.ts`
 
@@ -207,6 +207,76 @@ export const paginate = <T>(items: T[], total: number, page = 1, limit = 10): Pa
 };
 ```
 
+### `#lib/server/events.ts`
+
+The change-event bus behind `query.live`. Services call `Events.emit` after a successful write. Live queries call `Events.subscribe` and re-read through a Service. Add every topic to `AppEvents`, named `'<entity>.changed'`, with ids only in the payload.
+
+With PostgreSQL, events go through `LISTEN`/`NOTIFY`, so every app instance sees them:
+
+```ts
+import { EventEmitter, on } from 'node:events';
+import { db } from '#db';
+import { createLogger } from '#lib/server/logger.ts';
+
+export type AppEvents = {
+	'post.changed': { id: string };
+};
+
+type Topic = keyof AppEvents;
+
+const Log = createLogger('events');
+const CHANNEL = 'app_events';
+
+// One listener per open live query, so no listener cap.
+const emitter = new EventEmitter().setMaxListeners(0);
+let listening: Promise<unknown> | undefined;
+
+export const Events = {
+	// NOTIFY reaches every instance, this one included. Its payload limit is 8000 bytes.
+	emit: <T extends Topic>(topic: T, payload: AppEvents[T]) => {
+		db.$client
+			.notify(CHANNEL, JSON.stringify({ topic, payload }))
+			.catch((error) => Log.error('Error while emitting event:', topic, error));
+	},
+	// The listener is attached on this call, so subscribe before the first read.
+	subscribe: <T extends Topic>(topic: T) => {
+		listening ??= db.$client
+			.listen(CHANNEL, (raw) => {
+				const event = JSON.parse(raw) as { topic: Topic; payload: unknown };
+				emitter.emit(event.topic, event.payload);
+			})
+			.catch((error) => {
+				listening = undefined;
+				Log.error('Error while listening for events:', error);
+			});
+		return on(emitter, topic) as AsyncIterableIterator<[AppEvents[T]]>;
+	}
+};
+```
+
+With MySQL or SQLite, the bus is in-process only, so live updates reach a single app instance:
+
+```ts
+import { EventEmitter, on } from 'node:events';
+
+export type AppEvents = {
+	'post.changed': { id: string };
+};
+
+type Topic = keyof AppEvents;
+
+// One listener per open live query, so no listener cap.
+const emitter = new EventEmitter().setMaxListeners(0);
+
+export const Events = {
+	emit: <T extends Topic>(topic: T, payload: AppEvents[T]) => {
+		emitter.emit(topic, payload);
+	},
+	// The listener is attached on this call, so subscribe before the first read.
+	subscribe: <T extends Topic>(topic: T) => on(emitter, topic) as AsyncIterableIterator<[AppEvents[T]]>
+};
+```
+
 ## 1. Schema layer — `#lib/schema/*.schema.ts`
 
 Shared types & Zod schemas. Usable on **both** client and server — no db imports, no server-only code.
@@ -337,7 +407,8 @@ Auth, permissions (or ownership checks when roles are not used), and cross-entit
      - Without permissions: `if (result.value.authorId !== user.id) return err('FORBIDDEN' as const);`
   5. Perform the mutation via `XQuery`
   6. `Log.info('X did thing:', id, ...)` on success
-  7. `return ok(value)`
+  7. `Events.emit('x.changed', { id })` after any write a live query may show
+  8. `return ok(value)`
 - Same JSDoc convention as the Query layer (see above).
 - Rollback pattern for multi-step mutations: if a later step fails, undo the earlier one (e.g. call an `XService.revert` step from the remote) — this coordination lives in the layer calling the services (usually Remote), not inside a single service method, unless the whole operation belongs to one entity. The undo step must not itself be permission-checked, or a caller who is allowed to start the operation but not to undo it leaves the half-applied state behind.
 - Multi-step mutations must establish permission **before** the first side effect, not between steps (e.g. an `XService.assertX(event, id)` helper that runs every check up front and returns the loaded row).
@@ -356,6 +427,7 @@ export const PostService = {
 	 * 2. Loads the post.
 	 * 3. Checks the loaded row, so CASL evaluates the ownership condition.
 	 * 4. Writes the change.
+	 * 5. Emits `post.changed` so live queries re-read it.
 	 *
 	 * Returns:
 	 * - Ok(Post) with the updated row
@@ -375,6 +447,7 @@ export const PostService = {
 		if (updated.isErr()) return err(updated.error);
 
 		Log.info('Post updated:', id, 'by', user.id);
+		Events.emit('post.changed', { id });
 		return ok(updated.value);
 	}
 };
@@ -402,6 +475,8 @@ Methods that deliberately span every user (`listAll`, admin listings, anything r
 
 SvelteKit remote functions (`query`, `command`, `form` from `$app/server`). This is the only layer allowed to call `error()` from `@sveltejs/kit`.
 
+Before using a remote-function API these rules don't cover (`prerender`, `query.batch` details, `requested()`, `connected`, and so on), fetch and read [the remote functions docs](https://svelte.dev/docs/kit/remote-functions). Where the docs and this skill differ, this skill wins: Zod instead of Valibot, and every call goes through the Service layer.
+
 Where each remote function lives:
 
 - A remote used in one place (`form`, `query` or `command`) goes in that route's directory, named after the route: `src/routes/auth/login/login.remote.ts`.
@@ -410,15 +485,22 @@ Where each remote function lives:
 Which function to use:
 
 - **Reads: `query(schema, handler)`**, awaited in components. Each piece of page data is its own query. Don't use `+page.server.ts` loads. A `+layout.server.ts` load is only for resolving the session or tenant and redirecting.
-- **Forms: `form(schema, handler)`.** Every `<form>` that writes spreads a `form()` remote. It uses `fields.*.as()`, `issues()`, `invalid()` for business-rule errors, client `preflight(schema)`, and `_`-prefixed names for sensitive fields (`_password`). Filter and search controls write nothing, so they bind their state to the query's arguments instead.
+- **Forms: `form(schema, handler)`.** Every `<form>` element spreads a `form()` remote, with no exceptions. It uses `fields.*.as()`, `issues()`, `invalid()` for business-rule errors, client `preflight(schema)`, and `_`-prefixed names for sensitive fields (`_password`).
+  - A search form that is submitted is a `form()` too: its handler validates the input and calls `redirect(303, ...)` to the page URL with the search params, so it works without JS. The page's query reads them from the URL as arguments.
+  - Filters that apply as the user types are not a `<form>`. They bind their state straight to the query's arguments.
 - **Other writes: `command(schema, handler)`**, only for actions with no form (a row toggle, a drag reorder, sign-out). Never `redirect()` in a command. Use `error(401)` or `error(403)`, or return a target for the client.
-- **Live data: `query.live(schema, async function* (args) {...})`.** It calls a Service that authorizes when the stream opens and yields freshly read data on each change event. Don't add SSE or WebSocket `+server.ts` endpoints.
+- **Live data: `query.live(schema, async function* (args) {...})`.** Every server-to-client push uses it. Writes from the client still go through `form()` or `command()` (a chat is `query.live` plus `form()`). No SSE or WebSocket `+server.ts` endpoints, no `EventSource`, and no polling with `setInterval` plus `.refresh()`.
+  - It subscribes to [`#lib/server/events.ts`](#libservereventsts) before its first read, so no change slips in between.
+  - On the first read and on every matching change event, it calls the same authorizing Service read and yields the full fresh value. A live stream keeps only the latest value, so never yield the event payload itself.
+  - A `FORBIDDEN` result throws `error(403)`, which ends the stream, so revoked access stops updates.
+  - It releases the subscription in `finally`, which runs when the last client disconnects.
 - **Per-row lookups: `query.batch`**, whenever a list renders a per-row component that would call the same query n times.
 - **No `prerender()`** for anything private, because prerendered results are public static files.
 
 Refresh, optimistic updates and failures:
 
-- After a successful write, the `form()` or `command()` handler calls `.refresh()` or `.set()` on exactly the queries it changed, so the new data rides back in the same response. Never use `invalidateAll()` or `invalidate()`, and don't rely on `form()`'s default invalidate-everything.
+- After a successful write, the `form()` or `command()` handler calls `.refresh()` or `.set()` on exactly the plain queries it changed, so the new data rides back in the same response. Never use `invalidateAll()` or `invalidate()`, and don't rely on `form()`'s default invalidate-everything.
+- Live queries need nothing from the handler: the Service's change event updates every open stream, the writer's included.
 - Use `.updates(q.withOverride(...))` (optimistic UI) only for low-risk toggles and reorders. Never use it for money or for audited or frozen data.
 - A query maps `FORBIDDEN` to `error(403)`. A `<svelte:boundary>` around each independent section renders the forbidden or empty state in its `failed` snippet. The app shell has one boundary for the page skeleton and generic failures.
 - Schema-level validation failures (a stale client or tampering) go through the `handleError` hook with `kind: 'validation'`. Log the issues there and return a generic message. Field errors users should see come from `form()` issues and `invalid()`.
@@ -440,7 +522,7 @@ Conventions:
   }
   ```
 - No try/catch here — the `Result` type already carries failure.
-- Side effects that shouldn't block the transactional outcome (notifications, emails, SMS, etc.) happen here, after a successful result — not inside the Service.
+- Side effects that shouldn't block the transactional outcome (notifications, emails, SMS, etc.) happen here, after a successful result — not inside the Service. The one exception is `Events.emit`, which the Service calls so that every write path updates live queries.
 
 ```ts
 export const updatePost = command(PostUpdateSchema, async (payload) => {
@@ -465,6 +547,35 @@ export const createPost = form(PostCreateSchema, async (payload) => {
 
 	void listPosts({ authorId: result.value.authorId }).refresh();
 	return result.value;
+});
+
+// Submitted search form: validate, then put the search in the URL.
+export const searchPosts = form(PostSearchSchema, async ({ q }) => {
+	redirect(303, `/posts?${new URLSearchParams({ q })}`);
+});
+
+export const watchPost = query.live(z.uuid(), async function* (id) {
+	const event = getRequestEvent();
+	const read = async () => {
+		const result = await PostService.findById(event, id);
+		if (result.isErr()) {
+			if (result.error === 'FORBIDDEN') error(403, 'Forbidden');
+			if (result.error === 'POST_NOT_FOUND') error(404, 'Post Not Found');
+			error(500, 'Internal Server Error');
+		}
+
+		return result.value;
+	};
+
+	const changes = Events.subscribe('post.changed');
+	try {
+		yield await read();
+		for await (const [changed] of changes) {
+			if (changed.id === id) yield await read();
+		}
+	} finally {
+		await changes.return?.();
+	}
 });
 ```
 
@@ -516,5 +627,8 @@ type Permissions = MongoAbility<
 - Don't call `error()` from anywhere except the Remote layer.
 - Don't put a remote in `#lib/remotes` while only one route uses it; keep it in that route's directory.
 - Don't load page data in `+page.server.ts`, call `invalidateAll()` or `invalidate()`, or submit a writing form through `onsubmit` plus `command()`.
+- Don't write a `<form>` element that doesn't spread a `form()` remote.
+- Don't push data through SSE or WebSocket `+server.ts` endpoints, `EventSource`, or `setInterval` plus `.refresh()` polling. Use `query.live`.
+- Don't call `Events.emit` outside the Service layer, and don't yield an event payload from a live query instead of re-reading through a Service.
 - Don't swallow errors — always `return err(...)` and log via `Log`.
 - Don't use classes or default exports.

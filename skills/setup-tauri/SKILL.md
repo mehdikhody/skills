@@ -79,7 +79,7 @@ Keep installed skills, graph output, and Rust build artifacts out of graphify, f
 
 1. Run `npx -y shadcn-svelte@latest init` with preset `b1f2J64kkE` and Tauri's default `$lib` aliases (pointing `--css` at whichever Tailwind CSS entry file `sv add tailwindcss` created, e.g. `src/routes/layout.css` or `src/app.css`):
    ```sh
-   npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias "$lib" --components-alias "$lib/components" --utils-alias "$lib/utils" --hooks-alias "$lib/hooks" --ui-alias "$lib/components/ui"
+   npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias '$lib' --components-alias '$lib/components' --utils-alias '$lib/utils' --hooks-alias '$lib/hooks' --ui-alias '$lib/components/ui'
    ```
    Relay any prompt it asks (such as overwriting CSS variables) to the user through the structured question tool.
 2. If the user included `fa` in Paraglide, install and configure `vazirmatn` in the CSS entry file following `svelte-standards`.
@@ -89,7 +89,7 @@ Keep installed skills, graph output, and Rust build artifacts out of graphify, f
 1. If Paraglide was added, compile messages first (`npx @inlang/paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide`).
 2. Run frontend checks (`npm run format`, `npm run lint`, `npm run check`) and fix anything they report.
 3. Verify the Rust backend compiles by running `cargo check` inside `src-tauri/`.
-4. Commit in logical groups following the `standards` skill (`caveman-commit` messages, one commit per logical change, no AI attribution, explicit paths staged — never `git add -A`). If graphify's post-commit hook updates `graphify-out/`, wait ~10 seconds and commit `graphify-out/` as `"Update graphify graph"`.
+4. Commit in logical groups following the `standards` skill (`caveman-commit` messages, one commit per logical change, no AI attribution, explicit paths staged — never `git add -A`). If graphify's post-commit hook updates `graphify-out/`, wait ~10 seconds and commit `graphify-out/` as `chore(graphify): update graphify graph`.
 
 ## 7. Report
 

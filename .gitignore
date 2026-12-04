@@ -5,3 +5,6 @@ Thumbs.db
 
 # Skill links into .agents/skills; restore with: npx skills experimental_install
 .claude/skills/*
+
+# graphify background rebuild lock
+graphify-out/.rebuild.lock

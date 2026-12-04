@@ -97,7 +97,7 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
    "#db/*": "./src/lib/server/db/*",
    "#services/*": "./src/lib/server/services/*"
    ```
-3. **Shared server helpers:** Create `src/lib/server/logger.ts` and `src/lib/server/pagination.ts` using the exact implementations in `sveltekit-standards`.
+3. **Shared server helpers:** Create `src/lib/server/logger.ts` and `src/lib/server/pagination.ts` by copying `.agents/skills/sveltekit-standards/references/logger.ts` and `pagination.ts` verbatim.
 4. **Drizzle schema folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/schema'`.
 5. **`AGENTS.md`:** Append imports for `svelte-standards` and `sveltekit-standards` alongside `standards` (never remove existing lines or Svelte MCP / graphify blocks):
    ```markdown

@@ -42,10 +42,10 @@ Keep installed skills and graph output ignored by formatter and linter:
 
 ## 3. `shadcn-svelte` initialization (`npx shadcn-svelte@latest init`)
 
-When `components.json` is not present yet, initialize `shadcn-svelte` with preset `b1f2J64kkE` and the `#lib` subpath aliases:
+When `components.json` is not present yet, initialize `shadcn-svelte` with preset `b1f2J64kkE` and the project's lib alias: `#lib` when `package.json` `"imports"` defines it (as `sveltekit-standards` does), otherwise `$lib`. Point `--css` at the Tailwind CSS entry file. Keep the aliases single-quoted so the shell never expands `$lib`:
 
 ```sh
-npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias "#lib" --components-alias "#lib/components" --utils-alias "#lib/utils" --hooks-alias "#lib/hooks" --ui-alias "#lib/components/ui"
+npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias '#lib' --components-alias '#lib/components' --utils-alias '#lib/utils' --hooks-alias '#lib/hooks' --ui-alias '#lib/components/ui'
 ```
 
 If this install needs user input, ask the user via the harness's structured question tool (e.g. `AskUserQuestion`, `ask_question`, or equivalent UI prompt tool).

@@ -50,8 +50,8 @@ Set `"name"` in `package.json` to the directory's kebab-case base name.
 
 Run `npx sv add` and relay every prompt to the user. Present the standards add-ons from `svelte-standards` and `sveltekit-standards` as the recommended choices (the user may add or drop any):
 
-- **Frontend (`svelte-standards`):** `ai-tools`, `eslint`, `prettier`, `tailwindcss`, `vitest`, `playwright`, `paraglide`, `mdsvex`, `enhanced-img`
-- **Backend (`sveltekit-standards`):** `sveltekit-adapter` (recommended: `node`), `experimental` (recommended: `async` + `remoteFunctions`), `drizzle`, `better-auth`
+- **Frontend (`svelte-standards`):** `ai-tools`, `eslint`, `prettier`, `tailwindcss`, `vitest`, `playwright`, `paraglide`, `mdsvex`
+- **Backend (`sveltekit-standards`):** `sveltekit-adapter` (recommended: `node`), `experimental` (recommended: `async` + `remoteFunctions`), `enhanced-img`, `drizzle`, `better-auth`
 
 Relay every sub-prompt each chosen add-on asks (database dialect, Docker/connection options, Paraglide languages, Playwright/Vitest/auth demos, etc.) through the structured question tool.
 
@@ -97,7 +97,7 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
    "#db/*": "./src/lib/server/db/*",
    "#services/*": "./src/lib/server/services/*"
    ```
-3. **Shared server helpers:** Create `src/lib/server/logger.ts` and `src/lib/server/pagination.ts` by copying `.agents/skills/sveltekit-standards/references/logger.ts` and `pagination.ts` verbatim.
+3. **Shared server helpers:** Create `src/lib/server/logger.ts` and `src/lib/server/pagination.ts` by copying `.agents/skills/sveltekit-standards/references/logger.ts` and `pagination.ts` verbatim. The logger imports `LOG_LEVEL` from `$app/env/private`, so declare it in `src/env.ts` as an optional private variable (unset by default), or `npm run check` fails.
 4. **Drizzle schema folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/schema'`.
 5. **`AGENTS.md`:** Append imports for `svelte-standards` and `sveltekit-standards` alongside `standards` (never remove existing lines or Svelte MCP / graphify blocks):
    ```markdown
@@ -109,7 +109,7 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
 
 1. If Paraglide was added, compile messages first (`npx @inlang/paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide`).
 2. Run `npm run format`, `npm run lint`, and `npm run check`, and fix anything they report.
-3. Commit in logical groups following the `standards` skill (`caveman-commit` messages, one commit per logical change, no AI attribution, explicit paths staged — never `git add -A`). If graphify's post-commit hook updates `graphify-out/`, wait ~10 seconds and commit `graphify-out/` as `"Update graphify graph"`.
+3. Commit in logical groups following the `standards` skill (`caveman-commit` messages, one commit per logical change, no AI attribution, explicit paths staged — never `git add -A`). If graphify's post-commit hook updates `graphify-out/`, wait ~10 seconds and commit `graphify-out/` as `chore(graphify): update graphify graph`.
 
 ## 8. Report
 

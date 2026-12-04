@@ -1,0 +1,116 @@
+{
+  ".claude-plugin/marketplace.json": {
+    "mtime": 1795465757.3666658,
+    "seen": 1795466220.9594474,
+    "ast_hash": "b24158dde5472e2ecf25611b9ebd5217",
+    "semantic_hash": ""
+  },
+  ".claude-plugin/plugin.json": {
+    "mtime": 1795465758.619133,
+    "seen": 1795466220.9594507,
+    "ast_hash": "5777cefb7adc42171923f7a0f3214701",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1795466219.2952592,
+    "seen": 1795466220.9594522,
+    "ast_hash": "3ac995fbf93552a991ecab9b63f776aa",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1795466153.8598745,
+    "seen": 1795466220.9594526,
+    "ast_hash": "0ad75202b50fc4f8ae3db9a3263b3c36",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1795466219.2876985,
+    "seen": 1795466220.9594533,
+    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795466664.9096742,
+    "seen": 1795466692.7558646,
+    "ast_hash": "650a1e807614c9933c00ec87a3be7445",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1795466127.968035,
+    "seen": 1795466220.9594548,
+    "ast_hash": "080fc7aa8609c347de2bd745e9a0eaf2",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795466666.8803327,
+    "seen": 1795466692.7558663,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "GLOSSARY.md": {
+    "mtime": 1795466132.081315,
+    "seen": 1795466220.9594557,
+    "ast_hash": "32e126ee07fc26dc2a2526771a0ba99b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795466662.911596,
+    "seen": 1795466692.7558677,
+    "ast_hash": "260054cbe2a2571cbc9c9c7fbb6febc4",
+    "semantic_hash": ""
+  },
+  "docs/agents/domain.md": {
+    "mtime": 1795032292.1054623,
+    "seen": 1795466220.9594567,
+    "ast_hash": "b20c849deb2944f6fa5365c51f9cd134",
+    "semantic_hash": ""
+  },
+  "docs/agents/issue-tracker.md": {
+    "mtime": 1795032292.0704782,
+    "seen": 1795466220.9594574,
+    "ast_hash": "f7a4c1d8300e294d0d8872dac7c37c52",
+    "semantic_hash": ""
+  },
+  "docs/agents/triage-labels.md": {
+    "mtime": 1795032292.0891435,
+    "seen": 1795466220.9594579,
+    "ast_hash": "d7e50dac17098ccade780750b97517a1",
+    "semantic_hash": ""
+  },
+  "skills/setup-project/SKILL.md": {
+    "mtime": 1795466661.586735,
+    "seen": 1795466692.7558708,
+    "ast_hash": "0cdba4b69bf0539e24ab0576d4652710",
+    "semantic_hash": ""
+  },
+  "skills/setup-sveltekit/SKILL.md": {
+    "mtime": 1795609216.081426,
+    "seen": 1795610372.8308678,
+    "ast_hash": "7eb8a72534c52d69edb2be87ba3485a0",
+    "semantic_hash": ""
+  },
+  "skills/setup-tauri/SKILL.md": {
+    "mtime": 1795465736.6781347,
+    "seen": 1795466220.9594593,
+    "ast_hash": "1b5855107e44d80dfa124aa175a61056",
+    "semantic_hash": ""
+  },
+  "skills/standards/SKILL.md": {
+    "mtime": 1795556103.5121973,
+    "seen": 1795556142.6971917,
+    "ast_hash": "c00eeee7ae759f9a3d15f29c1744bbcb",
+    "semantic_hash": ""
+  },
+  "skills/svelte-standards/SKILL.md": {
+    "mtime": 1795463294.4976168,
+    "seen": 1795466220.9594603,
+    "ast_hash": "167a0a4103ea7e1c3b76daf9ce22a227",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/SKILL.md": {
+    "mtime": 1795609216.654191,
+    "seen": 1795610372.8308709,
+    "ast_hash": "4639f9e34d45ce28d1057ec28c51678b",
+    "semantic_hash": ""
+  }
+}

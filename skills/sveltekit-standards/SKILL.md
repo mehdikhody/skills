@@ -1,6 +1,6 @@
 ---
 name: sveltekit-standards
-description: "Full-stack and backend working standards for SvelteKit 3 apps across any agent harness or model. Extends svelte-standards and standards with backend sv add-ons (drizzle, better-auth, adapter-node, remoteFunctions), subpath imports (#lib/*, #db, #db/*, #services/*), composed hooks, form() for every form, query.live with a change-event bus for live data, one-file-per-table Drizzle schema, server-only better-auth flows, CASL permissions, and strict 6-layer architecture (Remote -> Service -> Query -> DB). Read before writing, editing, or reviewing any SvelteKit code."
+description: "Full-stack and backend working standards for SvelteKit 3 apps across any agent harness or model. Extends svelte-standards and standards with backend sv add-ons (drizzle, better-auth, adapter-node, remoteFunctions), subpath imports (#lib/*, #db, #db/*, #services/*), composed hooks, form() for every form, query.live with a change-event bus for live data, one-file-per-table Drizzle schema, server-only better-auth flows, CASL permissions, and strict layered architecture (Remote -> Service -> Query -> DB). Read before writing, editing, or reviewing any SvelteKit code."
 ---
 
 # SvelteKit architecture & backend standards
@@ -44,96 +44,16 @@ Code always flows: **Remote → Service → Query → DB**. Never skip a layer (
   - `better-auth`'s tables (`UserTable`, `SessionTable`, `AccountTable`, `VerificationTable`, `TwoFactorTable`) are the project's own hand-written files, mapped in `#lib/server/auth.ts` (`drizzleAdapter(db, { schema: { user: UserTable, … } })`). Never run `auth generate` into them. When a `better-auth` plugin needs new columns or tables, add them by hand, using `npx auth generate --output tmp-auth.schema.ts` only as a reference, then delete that temporary file.
   - Sign-in flows run on the server only: route remotes (`src/routes/auth/login/login.remote.ts`, plus `register/` and `reset-password/` where the sign-in method has them) → `AuthService` (`#services/auth.service.ts`) → `auth.api.*`. `AuthService` maps `better-auth`'s error codes to the app's own. Components never call `better-auth` directly. Permission decisions load the user row through `AuthService.getCurrentUser` instead of trusting the session copy.
   - SMS (for phone auth flows) goes through `SmsService` (`#services/sms.service.ts`): `send` for free text, `sendPattern` for approved templates, `sendOtp` for verification codes (FarazSMS once `FARAZSMS_API_KEY` and `FARAZSMS_LINE_NUMBER` are set, otherwise logs to the server console in dev).
-- **Shared helpers** (`#lib/server/logger.ts`, `#lib/server/pagination.ts` and `#lib/server/events.ts`), created when first needed:
+
+## Shared helpers
+
+Create each one when first needed by copying its reference file verbatim.
 
 ### `#lib/server/logger.ts`
 
-Requires `pino` and `rotating-file-stream` (`pino-pretty` as a dev dependency), `logs/` in `.gitignore`, and an optional `LOG_LEVEL` in `src/env.ts` (`trace` … `fatal`, or `silent`). Writes JSON lines to `logs/app.log` and `logs/error.log` (errors only), rotated daily (UTC) or past 20 MB, gzipped, 30 kept. Dev adds a colored `pino-pretty` console at `debug`; production writes the files only, at `info`; Vitest is silent.
+Copy [`references/logger.ts`](references/logger.ts). It requires `pino` and `rotating-file-stream` (`pino-pretty` as a dev dependency), `logs/` in `.gitignore`, and an optional `LOG_LEVEL` in `src/env.ts` (`trace` … `fatal`, or `silent`). It writes JSON lines to `logs/app.log` and `logs/error.log` (errors only), rotated daily (UTC) or past 20 MB, gzipped, 30 kept. Dev adds a colored `pino-pretty` console at `debug`; production writes the files only, at `info`; Vitest is silent.
 
-```ts
-import type { Level, Logger, LoggerOptions, StreamEntry } from 'pino';
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { dev } from '$app/env';
-import { LOG_LEVEL } from '$app/env/private';
-import pino from 'pino';
-import { createStream } from 'rotating-file-stream';
-
-export type LogStore = { requestId: string; userId?: string };
-
-/** Per-request log context: `LoggingHook` opens it, `AuthHook` adds `userId`. */
-export const LogContext = new AsyncLocalStorage<LogStore>();
-
-const REDACT_KEYS = [
-	'password',
-	'code',
-	'otp',
-	'token',
-	'accessToken',
-	'refreshToken',
-	'secret',
-	'apiKey',
-	'authorization',
-	'cookie',
-	'["set-cookie"]'
-];
-
-const nested = (key: string) => (key.startsWith('[') ? `*${key}` : `*.${key}`);
-
-export const logOptions: LoggerOptions = {
-	base: null,
-	timestamp: pino.stdTimeFunctions.isoTime,
-	formatters: { level: (label) => ({ level: label }) },
-	serializers: { err: pino.stdSerializers.err },
-	redact: { paths: REDACT_KEYS.flatMap((key) => [key, nested(key)]), censor: '[REDACTED]' },
-	mixin: () => LogContext.getStore() ?? {}
-};
-
-const fileStream = (name: string) =>
-	createStream(
-		(rotated) =>
-			rotated
-				? `${name}-${rotated.time.toISOString().slice(0, 10)}-${rotated.index}.log.gz`
-				: `${name}.log`,
-		{
-			path: 'logs',
-			interval: '1d',
-			intervalBoundary: true,
-			intervalUTC: true,
-			size: '20M',
-			compress: 'gzip',
-			maxFiles: 30
-		}
-	);
-
-const createRoot = async (): Promise<Logger> => {
-	if (process.env.VITEST) return pino({ ...logOptions, level: 'silent' });
-
-	const level = (LOG_LEVEL ?? (dev ? 'debug' : 'info')) as Level;
-	const streams: StreamEntry[] = [
-		{ level, stream: fileStream('app') },
-		{ level: 'error', stream: fileStream('error') }
-	];
-	if (dev) {
-		const { default: pretty } = await import('pino-pretty');
-		streams.push({ level, stream: pretty({ colorize: true }) });
-	}
-	return pino({ ...logOptions, level }, pino.multistream(streams));
-};
-
-const root = await createRoot();
-const loggers = new Map<string, Logger>();
-
-export const createLogger = (name: string) => {
-	let logger = loggers.get(name);
-	if (!logger) {
-		logger = root.child({ logger: name });
-		loggers.set(name, logger);
-	}
-	return logger;
-};
-```
-
-Call it the pino way, data first, then a constant message: `Log.info({ id, clinicId }, 'Room created')`, `Log.error({ err: error }, 'Error while finding post')`. Errors always go under `err`. Never interpolate values into the message, and put secrets under one of the redacted keys so they never reach the files. `requestId` and `userId` are stamped on every line by the context, so don't pass the caller's own id.
+Call it the pino way, data first, then a constant message: `Log.info({ id, authorId }, 'Post created')`, `Log.error({ err: error }, 'Error while finding post')`. Errors always go under `err`. Never interpolate values into the message, and put secrets under one of the redacted keys, at most one level deep, so they never reach the files. `requestId` and `userId` are stamped on every line by the context, so don't pass the caller's own id.
 
 ### `#lib/server/hooks/logging.hook.ts` and `error.hook.ts`
 
@@ -163,105 +83,18 @@ export const ErrorHook: HandleServerError = (caught) => {
 
 ### `#lib/server/pagination.ts`
 
-```ts
-export type Pagination<T> = {
-	data: T[];
-	pagination: {
-		total: number;
-		limit: number;
-		page: number;
-		pages: number;
-		remaining: number;
-	};
-};
-
-export const paginate = <T>(items: T[], total: number, page = 1, limit = 10): Pagination<T> => {
-	return {
-		data: items,
-		pagination: {
-			total: total,
-			limit: limit,
-			page: page,
-			pages: Math.ceil(total / limit),
-			remaining: Math.max(0, total - page * limit)
-		}
-	};
-};
-```
+Copy [`references/pagination.ts`](references/pagination.ts): `paginate(items, total, page, limit)` returns `{ data, pagination: { total, limit, page, pages, remaining } }`.
 
 ### `#lib/server/events.ts`
 
 The change-event bus behind `query.live`. Services call `Events.emit` after a successful write. Live queries call `Events.subscribe` and re-read through a Service. Add every topic to `AppEvents`, named `'<entity>.changed'`, with ids only in the payload.
 
-With PostgreSQL, events go through `LISTEN`/`NOTIFY`, so every app instance sees them:
-
-```ts
-import { EventEmitter, on } from 'node:events';
-import { db } from '#db';
-import { createLogger } from '#lib/server/logger.ts';
-
-export type AppEvents = {
-	'post.changed': { id: string };
-};
-
-type Topic = keyof AppEvents;
-
-const Log = createLogger('events');
-const CHANNEL = 'app_events';
-
-// One listener per open live query, so no listener cap.
-const emitter = new EventEmitter().setMaxListeners(0);
-let listening: Promise<unknown> | undefined;
-
-export const Events = {
-	// NOTIFY reaches every instance, this one included. Its payload limit is 8000 bytes.
-	emit: <T extends Topic>(topic: T, payload: AppEvents[T]) => {
-		db.$client
-			.notify(CHANNEL, JSON.stringify({ topic, payload }))
-			.catch((error) => Log.error({ topic, err: error }, 'Error while emitting event'));
-	},
-	// The listener is attached on this call, so subscribe before the first read.
-	subscribe: <T extends Topic>(topic: T) => {
-		listening ??= db.$client
-			.listen(CHANNEL, (raw) => {
-				const event = JSON.parse(raw) as { topic: Topic; payload: unknown };
-				emitter.emit(event.topic, event.payload);
-			})
-			.catch((error) => {
-				listening = undefined;
-				Log.error({ err: error }, 'Error while listening for events');
-			});
-		return on(emitter, topic) as AsyncIterableIterator<[AppEvents[T]]>;
-	}
-};
-```
-
-With MySQL or SQLite, the bus is in-process only, so live updates reach a single app instance:
-
-```ts
-import { EventEmitter, on } from 'node:events';
-
-export type AppEvents = {
-	'post.changed': { id: string };
-};
-
-type Topic = keyof AppEvents;
-
-// One listener per open live query, so no listener cap.
-const emitter = new EventEmitter().setMaxListeners(0);
-
-export const Events = {
-	emit: <T extends Topic>(topic: T, payload: AppEvents[T]) => {
-		emitter.emit(topic, payload);
-	},
-	// The listener is attached on this call, so subscribe before the first read.
-	subscribe: <T extends Topic>(topic: T) => on(emitter, topic) as AsyncIterableIterator<[AppEvents[T]]>
-};
-```
+- PostgreSQL: copy [`references/events.postgres.ts`](references/events.postgres.ts). Events go through `LISTEN`/`NOTIFY`, so every app instance sees them.
+- MySQL or SQLite: copy [`references/events.memory.ts`](references/events.memory.ts). The bus is in-process only, so live updates reach a single app instance.
 
 ## 1. Schema layer — `#lib/schema/*.schema.ts`
 
-Shared types & Zod schemas. Usable on **both** client and server — no db imports, no server-only code.
+Shared types & Zod schemas. Usable on **both** client and server — no db value imports (type-only row imports are fine), no server-only code.
 
 - Constant tuples with `as const`, then a derived union type:
   ```ts
@@ -326,7 +159,7 @@ Pure data access. **No permission checks, no auth or ownership checks, no busine
 - Every method wraps its db call in try/catch and returns `ok(value)` or `err('DB_ERROR' as const)`.
 - `const Log = createLogger('query:name');` — `Log.error(...)` on catch, `Log.warn(...)` on invalid input (e.g. bad page number).
 - Multi-condition filters: build `const conditions: SQL[] = []`, push conditionally, then `and(...conditions)`.
-- Paginated lists: validate `page`/`limit` first, run count + select together inside `db.transaction`, return through the shared `paginate()` helper.
+- Paginated lists: validate `page`/`limit` first, run count + select together inside `db.transaction`, return through the shared `paginate()` helper. SQLite's driver can't run async transactions, so there use a synchronous `db.transaction((tx) => …)` with `.all()` / `.get()`.
 - JSDoc block above every non-trivial method:
   ```ts
   /**
@@ -392,7 +225,7 @@ Auth, permissions (or ownership checks when roles are not used), and cross-entit
   7. `Events.emit('x.changed', { id })` after any write a live query may show
   8. `return ok(value)`
 - Same JSDoc convention as the Query layer (see above).
-- Rollback pattern for multi-step mutations: if a later step fails, undo the earlier one (e.g. call an `XService.revert` step from the remote) — this coordination lives in the layer calling the services (usually Remote), not inside a single service method, unless the whole operation belongs to one entity. The undo step must not itself be permission-checked, or a caller who is allowed to start the operation but not to undo it leaves the half-applied state behind.
+- Rollback pattern for multi-step mutations: if a later step fails, undo the earlier one (e.g. call an `XService.revert` step from the remote) — this coordination lives in the layer calling the services (usually Remote), not inside a single service method, unless the whole operation belongs to one entity. The undo step must not itself be permission-checked, or a caller who is allowed to start the operation but not to undo it leaves the half-applied state behind. Because it skips the check, only the remote that ran the operation calls it, and no remote exposes it on its own.
 - Multi-step mutations must establish permission **before** the first side effect, not between steps (e.g. an `XService.assertX(event, id)` helper that runs every check up front and returns the loaded row).
 - `event.locals.user` is `undefined` on anonymous requests (and with roles enabled, `event.locals.permissions` holds the guest rules). Any method that reads `user` must check it first or compare with `user?.id`.
 - `createLogger('service:name')`.
@@ -594,7 +427,7 @@ type Permissions = MongoAbility<
 - No classes, no default exports — every module exports one plain object of functions.
 - Error handling: neverthrow (`ok`/`err`) everywhere except the Remote layer, where `Result` is converted to `error(status, message)`.
 - Error codes are `'SCREAMING_SNAKE_CASE' as const` string literals, not custom Error subclasses.
-- Logging: one `const Log = createLogger('layer:name');` per file, called pino-style: `Log.info({ fields }, 'Constant message')`, errors under `err`. `.fatal` for boot failures, `.error` for caught exceptions, `.warn` for invalid/rejected input, `.info` for successful mutations, `.debug` for expected/handled failures (e.g. signature validation failure). Log an error once, where it is caught, not again in each layer that passes it on. Phone numbers and names may be logged; secrets (`password`, `code`, `otp`, tokens, `secret`, `apiKey`, `authorization`, cookies) are redacted by key.
+- Logging: one `const Log = createLogger('layer:name');` per file, called pino-style: `Log.info({ fields }, 'Constant message')`, errors under `err`. `.fatal` for boot failures, `.error` for caught exceptions, `.warn` for invalid/rejected input, `.info` for successful mutations, `.debug` for expected/handled failures (e.g. signature validation failure). Log an error once, where it is caught, not again in each layer that passes it on. Phone numbers and names may be logged; secrets (`password`, `otp`, tokens, `secret`, `apiKey`, `authorization`, cookies) are redacted by key, at the top level and one level down only.
 - IDs:
   - PostgreSQL: `better-auth` user IDs are `text`; other entities use `uuid` strings.
   - MySQL: `better-auth` user IDs are `varchar(36)`; other entities use `crypto.randomUUID()` strings in `varchar(36)`.
@@ -604,7 +437,7 @@ type Permissions = MongoAbility<
 # What NOT to do
 
 - Don't put permission, auth, or ownership checks in the Query layer.
-- Don't put Zod validation, db calls, or server-only imports in the Schema layer.
+- Don't put db calls, db value imports, or server-only code in the Schema layer.
 - Don't call the Query layer directly from the Remote layer — always go through a Service.
 - Don't call `error()` from anywhere except the Remote layer.
 - Don't put a remote in `#lib/remotes` while only one route uses it; keep it in that route's directory.

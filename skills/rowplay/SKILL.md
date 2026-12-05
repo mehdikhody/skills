@@ -14,7 +14,7 @@ description: Create, edit, or explain general-purpose RowPlay (formerly EasyAgen
 
 - Use the agent harness's internal browser for live testing. Reuse an open tab for the target site when one is available. If no suitable tab is open, open the target URL in the internal browser.
 - If the page requires sign-in, pause and hand browser control to the user when the harness supports it. Ask them to sign in in that tab and click **Continue** in the harness. Resume in the same tab once control is returned and verify that the expected page loaded.
-- Test one representative row with **Step through**. If the harness browser lacks the RowPlay extension, use the page to verify navigation, selectors, and form interactions, and report that the macro itself was not replayed there. Stop before save or submit unless the user requested a live write.
+- Test one representative row with **Step through**. If the harness browser lacks the RowPlay extension, use the page to verify navigation, selectors, and form interactions, and report that the macro itself was not replayed there. RowPlay Dry run replays the first row and can write data. Use Step through and stop before save or submit unless the user requested a live write.
 
 ## Importable JSON
 
@@ -65,3 +65,7 @@ For supported text values, `{{column_header}}` interpolates a spreadsheet field.
 ## Failed batch rows
 
 Read [Handle failed rows in RowPlay](references/failed-rows.md) when configuring skip, pause, or stop behavior, checking a save, or mapping exported errors back to the original spreadsheet.
+
+## Documentation and glossary
+
+Read the [RowPlay reference](references/rowplay-reference.md) for the publisher documentation index and glossary of recording, spreadsheet input, runs, screenshots, extraction, tabs, scheduling, and sharing.

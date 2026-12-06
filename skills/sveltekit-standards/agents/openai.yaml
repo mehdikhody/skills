@@ -1,0 +1,4 @@
+interface:
+  display_name: "SvelteKit Standards"
+  short_description: "Build, test and review layered SvelteKit features"
+  default_prompt: "Use $sveltekit-standards to implement a feature with server-enforced policies, Histoire stories, a UI review, and tests across layers."

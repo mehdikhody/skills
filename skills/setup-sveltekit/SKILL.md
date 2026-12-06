@@ -53,6 +53,8 @@ Run `npx sv add` and relay every prompt to the user. Present the standards add-o
 - **Frontend (`svelte-standards`):** `ai-tools`, `eslint`, `prettier`, `tailwindcss`, `vitest`, `playwright`, `paraglide`, `mdsvex`
 - **Backend (`sveltekit-standards`):** `sveltekit-adapter` (recommended: `node`), `experimental` (recommended: `async` + `remoteFunctions`), `enhanced-img`, `drizzle`, `better-auth`
 
+For Drizzle, recommend PostgreSQL with `postgres.js`.
+
 Relay every sub-prompt each chosen add-on asks (database dialect, Docker/connection options, Paraglide languages, Playwright/Vitest/auth demos, etc.) through the structured question tool.
 
 If the user chose Drizzle and a database is ready, run `npm run db:push` (or `npx drizzle-kit push`) and relay its confirmation prompt to the user.
@@ -70,7 +72,7 @@ Follow `svelte-standards` to install its required companion skills (`frontend-de
 Keep installed skills and graph output out of formatting, linting, and git:
 - `.prettierignore`: add `/.agents/`, `/.claude/skills/`, `/graphify-out/`.
 - `eslint.config.js`: add `{ ignores: ['.agents/', '.claude/skills/', 'graphify-out/'] }` right after `includeIgnoreFile(gitignorePath)`.
-- `.gitignore`: ensure `.claude/skills/*` keeps real folders un-ignored (`!.claude/skills/graphify/`, `!.claude/skills/svelte-code-writer/`, `!.claude/skills/svelte-core-bestpractices/`), plus `logs/` for the logger.
+- `.gitignore`: ensure `.claude/skills/*` keeps real folders un-ignored (`!.claude/skills/graphify/`, `!.claude/skills/svelte-code-writer/`, `!.claude/skills/svelte-core-bestpractices/`).
 
 ## 5. `shadcn-svelte` and Persian font
 
@@ -87,18 +89,12 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
 
 1. **Libraries:**
    ```sh
-   npm i neverthrow zod pino rotating-file-stream
-   npm i -D pino-pretty
+   npm i zod pino
    ```
-   *(Install `@casl/ability` later if/when the project adds roles.)*
-2. **Subpath imports** in `package.json` `"imports"` (next to `#lib` / `#lib/*`):
-   ```json
-   "#db": "./src/lib/server/db/index.ts",
-   "#db/*": "./src/lib/server/db/*",
-   "#services/*": "./src/lib/server/services/*"
-   ```
-3. **Shared server helpers:** Create `src/lib/server/logger.ts` and `src/lib/server/pagination.ts` by copying `.agents/skills/sveltekit-standards/references/logger.ts` and `pagination.ts` verbatim. The logger imports `LOG_LEVEL` from `$app/env/private`, so declare it in `src/env.ts` as an optional private variable (unset by default), or `npm run check` fails.
-4. **Drizzle schema folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/schema'`.
+   *(Install `@casl/ability`, `rate-limiter-flexible` and Histoire later, when a feature first needs them.)*
+2. **Subpath imports:** Make sure `package.json` `"imports"` maps `"#lib/*"` to `"./src/lib/*"`. The skill needs no other alias.
+3. **Logger:** Create `src/lib/server/logger.ts` from the Logging section of `.agents/skills/sveltekit-standards/references/access.md`.
+4. **Drizzle tables folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/tables'`.
 5. **`AGENTS.md`:** Append imports for `svelte-standards` and `sveltekit-standards` alongside `standards` (never remove existing lines or Svelte MCP / graphify blocks):
    ```markdown
    @.agents/skills/svelte-standards/SKILL.md

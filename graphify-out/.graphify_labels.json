@@ -1,11 +1,11 @@
 {
-  "0": "README.md",
-  "1": "Setup SvelteKit",
-  "2": "Architecture: strict layering",
-  "3": "Setup project",
+  "0": "Setup SvelteKit",
+  "1": "sveltekit-standards/SKILL.md",
+  "2": "Remote: contracts, entry points and errors",
+  "3": "Testing",
   "4": "Setup Tauri",
-  "5": "Svelte frontend standards",
-  "6": "Working standards",
+  "5": "Setup project",
+  "6": "README.md",
   "7": "Domain Docs",
   "8": "Issue tracker: Local Markdown",
   "9": "Agent skills",
@@ -14,7 +14,11 @@
   "12": ".claude/CLAUDE.md",
   "13": "triage-labels.md",
   "14": "GLOSSARY.md",
-  "15": "logger.ts",
-  "16": "events.postgres.ts",
-  "17": "mehdikhody/skills"
+  "15": "Access: identity, permissions and logging",
+  "16": "UI: routes, views and stories",
+  "17": "Svelte frontend standards",
+  "18": "Create RowPlay macros",
+  "19": "RowPlay glossary and documentation index",
+  "20": "Data: tables and queries",
+  "21": "UI review"
 }

@@ -1,14 +1,14 @@
 {
   ".claude-plugin/marketplace.json": {
-    "mtime": 1795465757.3666658,
-    "seen": 1795466220.9594474,
-    "ast_hash": "b24158dde5472e2ecf25611b9ebd5217",
+    "mtime": 1796591106.9193075,
+    "seen": 1796591109.175162,
+    "ast_hash": "0310df008ec44e0df2cc95829bf96180",
     "semantic_hash": ""
   },
   ".claude-plugin/plugin.json": {
-    "mtime": 1795465758.619133,
-    "seen": 1795466220.9594507,
-    "ast_hash": "5777cefb7adc42171923f7a0f3214701",
+    "mtime": 1796591106.9193075,
+    "seen": 1796591109.1751657,
+    "ast_hash": "6155fbcb4b6a69a54d7185c6dfbd05c1",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796345921.9081595,
-    "seen": 1796345926.36364,
-    "ast_hash": "c896be3b27871f2cc49f5378e658bc89",
+    "mtime": 1796591106.9193075,
+    "seen": 1796591109.175174,
+    "ast_hash": "3eaf593f65f75b451de029d6a6c62f9d",
     "semantic_hash": ""
   },
   "docs/agents/domain.md": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "skills/setup-sveltekit/SKILL.md": {
-    "mtime": 1796345913.6325302,
-    "seen": 1796345926.363644,
-    "ast_hash": "324f1c6e4231e815ce0df244a2d13b9f",
+    "mtime": 1796591801.3363786,
+    "seen": 1796591802.4307976,
+    "ast_hash": "6bae57ae9f44e7c99460eee000ddf889",
     "semantic_hash": ""
   },
   "skills/setup-tauri/SKILL.md": {
@@ -108,33 +108,75 @@
     "semantic_hash": ""
   },
   "skills/sveltekit-standards/SKILL.md": {
-    "mtime": 1796344939.787474,
-    "seen": 1796344946.8324752,
-    "ast_hash": "2501a39dfe37a288a5557ff12e6dce41",
+    "mtime": 1796591801.3363786,
+    "seen": 1796591802.4308007,
+    "ast_hash": "9bbdbe6d85d8d4b4e5a76426a63b475c",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/events.memory.ts": {
-    "mtime": 1796344909.8281977,
-    "seen": 1796344946.8324404,
-    "ast_hash": "6b3eb27080f82ca85add4274f8033de4",
+  "skills/rowplay/SKILL.md": {
+    "mtime": 1796464950.9177282,
+    "seen": 1796465070.450273,
+    "ast_hash": "b7f846df2c90c05ccad780d25f0e8a38",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/events.postgres.ts": {
-    "mtime": 1796344909.7442365,
-    "seen": 1796344946.8324413,
-    "ast_hash": "3f531674dd7dd5199476040925ffc112",
+  "skills/rowplay/references/failed-rows.md": {
+    "mtime": 1796464695.3299086,
+    "seen": 1796464697.9791312,
+    "ast_hash": "1362c4d11345ccb7dcd6a6ec8c0e974e",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/logger.ts": {
-    "mtime": 1796344909.5751157,
-    "seen": 1796344946.832442,
-    "ast_hash": "9e19f9e7bd8b19568a51626cf3da7297",
+  "skills/rowplay/references/rowplay-reference.md": {
+    "mtime": 1796464950.912707,
+    "seen": 1796465070.4502752,
+    "ast_hash": "d1bee14b274cfeded247847e09d525e5",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/pagination.ts": {
-    "mtime": 1796344909.656005,
-    "seen": 1796344946.8324432,
-    "ast_hash": "b2d524759504de26451cdf8274e55d18",
+  "skills/sveltekit-standards/agents/openai.yaml": {
+    "mtime": 1796591106.9183075,
+    "seen": 1796591109.1751835,
+    "ast_hash": "741a093fe3a89a398fd17726a50c8dcc",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/access.md": {
+    "mtime": 1796590809.504413,
+    "seen": 1796591109.1751845,
+    "ast_hash": "17ae0549cff82c4e64ffee154655a3ac",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/data.md": {
+    "mtime": 1796590524.4089098,
+    "seen": 1796591109.1751852,
+    "ast_hash": "5c8f18613cb3276113284e72df077611",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/remote.md": {
+    "mtime": 1796592068.3864968,
+    "seen": 1796592153.7596571,
+    "ast_hash": "83bcf0b32a711f09c43758c5dde74954",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/service.md": {
+    "mtime": 1796586717.697957,
+    "seen": 1796591109.1751862,
+    "ast_hash": "6d54c0c62d9a17b1476ee566378f2f2c",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/testing.md": {
+    "mtime": 1796590524.4089098,
+    "seen": 1796591109.1751869,
+    "ast_hash": "cf7287323099a1b3a176455b54dd67ad",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/ui-review.md": {
+    "mtime": 1796586717.402909,
+    "seen": 1796591109.1751873,
+    "ast_hash": "03807e67fdf50effbc72b042837c8fb8",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-standards/references/ui.md": {
+    "mtime": 1796589861.0546064,
+    "seen": 1796591109.175188,
+    "ast_hash": "8a20e3a249e4c346811a3d46f26d6e26",
     "semantic_hash": ""
   }
 }

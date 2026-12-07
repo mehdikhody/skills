@@ -1,6 +1,6 @@
 ---
 name: svelte-standards
-description: Frontend working standards for Svelte 5 apps across any agent harness or model. Extends the core standards skill with required Svelte sv add-ons (ai-tools, eslint, mdsvex, paraglide, playwright, prettier, tailwindcss, vitest), interactive npx shadcn-svelte@latest init via the harness's question tool, Vazirmatn font for Persian (fa), UI component rules (shadcn-svelte and shadcn-svelte-extras only), unified frontend design skills (frontend-design, web-design-guidelines, ui-taste, ios-design across all viewports), and browser verification with agent-browser.
+description: Frontend working standards for Svelte 5 apps across any agent harness or model. Extends the core standards skill with required Svelte sv add-ons (ai-tools, eslint, mdsvex, paraglide, playwright, prettier, tailwindcss, vitest (unit + component)), interactive npx shadcn-svelte@latest init via the harness's question tool, Vazirmatn font for Persian (fa), UI component rules (shadcn-svelte and shadcn-svelte-extras only), unified frontend design skills (frontend-design, web-design-guidelines, ui-taste, ios-design across all viewports), selective Svelte runes and Vitest browser component testing, and browser verification with agent-browser.
 ---
 
 # Svelte frontend standards
@@ -34,7 +34,7 @@ When setting up or adding missing frontend tooling to a Svelte project, use `npx
 - `npx sv add playwright`
 - `npx sv add prettier`
 - `npx sv add tailwindcss`
-- `npx sv add vitest`
+- `npx sv add "vitest=usages:unit,component"`
 
 Keep installed skills and graph output ignored by formatter and linter:
 - `.prettierignore`: `/.agents/`, `/.claude/skills/`, `/graphify-out/`
@@ -98,3 +98,7 @@ Verify every UI change in the running dev app (`npm run dev`) with the `agent-br
 
 - Open the page, exercise the interactive flow and responsive states, and check the browser console for errors.
 - Never claim a UI change works without inspecting it live with `agent-browser`.
+
+## 7. Testing (Vitest)
+
+Follow [`references/testing.md`](references/testing.md) for Svelte 5 unit and component tests: extract reactive logic into `.svelte.ts` modules and unit-test with `$effect.root`/`flushSync` first; write `vitest-browser-svelte` component tests (`*.svelte.test.ts`) selectively for views with real branching, interaction, or states; use wrapper components (`*.test.svelte`) for `$bindable`, context, or snippets; keep test data inline (no `*.fixtures.ts` files).

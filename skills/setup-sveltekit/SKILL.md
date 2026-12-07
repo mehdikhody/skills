@@ -50,7 +50,7 @@ Set `"name"` in `package.json` to the directory's kebab-case base name.
 
 Run `npx sv add` and relay every prompt to the user. Present the standards add-ons from `svelte-standards` and `sveltekit-standards` as the recommended choices (the user may add or drop any):
 
-- **Frontend (`svelte-standards`):** `ai-tools`, `eslint`, `prettier`, `tailwindcss`, `vitest`, `playwright`, `paraglide`, `mdsvex`
+- **Frontend (`svelte-standards`):** `ai-tools`, `eslint`, `prettier`, `tailwindcss`, `vitest` (recommended: `unit` + `component`), `playwright`, `paraglide`, `mdsvex`
 - **Backend (`sveltekit-standards`):** `sveltekit-adapter` (recommended: `node`), `experimental` (recommended: `async` + `remoteFunctions`), `enhanced-img`, `drizzle`, `better-auth`
 
 For Drizzle, recommend PostgreSQL with `postgres.js`.
@@ -91,7 +91,7 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
    ```sh
    npm i zod pino
    ```
-   *(Install `@casl/ability`, `rate-limiter-flexible` and Histoire later, when a feature first needs them.)*
+   *(Install `@casl/ability` and `rate-limiter-flexible` later, when a feature first needs them.)*
 2. **Subpath imports:** Make sure `package.json` `"imports"` maps `"#lib/*"` to `"./src/lib/*"`. The skill needs no other alias.
 3. **Logger:** Create `src/lib/server/logger.ts` from the Logging section of `.agents/skills/sveltekit-standards/references/access.md`.
 4. **Drizzle tables folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/tables'`.

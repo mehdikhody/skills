@@ -8,7 +8,7 @@ Test each behavior at the lowest layer that really decides it, then cover the wi
 | Who may do what | Vitest table on the policy |
 | Outcomes, concealment, no write on denial | Vitest on the service, with fake queries |
 | SQL filters, constraints, races, rollback | Vitest against the production database engine |
-| Visible states and callbacks | [Story tests](ui.md) with `npx histoire test` |
+| Reactive logic and stateful views | [Svelte tests](../../svelte-standards/references/testing.md) in Vitest (extract logic first; [UI](ui.md) example) |
 | Session, remote, refresh and persistence together | Playwright against the real app |
 | Visual and interaction quality | [UI review](ui-review.md) |
 
@@ -45,15 +45,24 @@ Fake the queries. Keep the policy and schema real, because they are part of the 
 `test/post.service.test.ts`
 
 ```ts
+import type { PostView } from '#lib/schema/post.schema.ts';
+
 import { beforeEach, expect, it, vi } from 'vitest';
 
-import { draft } from '#lib/components/post.fixtures.ts';
 import { PostQuery } from '#lib/server/queries/post.query.ts';
 import { PostService } from '#lib/server/services/post.service.ts';
 
 vi.mock('#lib/server/queries/post.query.ts', () => ({
 	PostQuery: { findById: vi.fn(), publishDraft: vi.fn() }
 }));
+
+const draft = {
+	id: 'f197e9f4-65a2-4e65-aac6-1924177c73e9',
+	title: 'Field notes',
+	body: 'The first rain arrived before sunrise.',
+	published: false,
+	canPublish: true
+} satisfies PostView;
 
 const author = { id: 'a' };
 const reader = { id: 'b' };
@@ -215,6 +224,6 @@ test('a private draft becomes public after its author publishes', async ({ page,
 });
 ```
 
-The guest check reads the response body, because a 404 page can still leak data. Delete the created rows in a fixture teardown, children first, so they go even when the test fails.
+The guest check reads the response body, because a 404 page can still leak data. Delete the created rows in a test teardown, children first, so they go even when the test fails.
 
-Also call a remote directly without a session, and confirm the status and that nothing was written. If a story test passes but the journey fails, check the session, then the remote response, then the stored row.
+Also call a remote directly without a session, and confirm the status and that nothing was written. If a component test passes but the journey fails, check the session, then the remote response, then the stored row.

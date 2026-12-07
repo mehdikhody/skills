@@ -10,7 +10,7 @@
 		{
 			"name": "mehdikhody-skills",
 			"source": "./",
-			"description": "standards: core working rules. svelte-standards: Svelte 5 frontend standards. sveltekit-standards: layered SvelteKit features with CASL policies, Histoire stories, UI review and tests. setup-project: bootstrap agent tooling for any project. setup-sveltekit: interactively scaffold a SvelteKit 3 app. setup-tauri: interactively scaffold a Tauri + SvelteKit app. rowplay: author browser macros and handle failed batch rows."
+			"description": "standards: core working rules. svelte-standards: Svelte 5 frontend standards. sveltekit-standards: layered SvelteKit features with CASL policies, UI review and tests. setup-project: bootstrap agent tooling for any project. setup-sveltekit: interactively scaffold a SvelteKit 3 app. setup-tauri: interactively scaffold a Tauri + SvelteKit app. rowplay: author browser macros and handle failed batch rows."
 		}
 	]
 }

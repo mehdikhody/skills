@@ -126,7 +126,7 @@ export const createPost = form(PostCreateSchema, async (input, issue) => {
 - Use `invalid(...)` for a problem the user can correct, so their input stays on screen. Use `error(...)` for the rest.
 - Start the name of a sensitive field with an underscore, such as `_password`, so its value is never sent back to the page.
 - When one form repeats in a list, give each row its own instance with `updatePost.for(post.id)`.
-- The route owns the `<form>`. To give its fields a story, move them into a view that takes the field attributes and issues as props.
+- The route owns the `<form>`. To test its fields in isolation, move them into a view that takes the field attributes and issues as props.
 
 ## Outcomes
 

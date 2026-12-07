@@ -1,6 +1,6 @@
-# UI: routes, views and stories
+# UI: routes, views and component tests
 
-A **view** renders from props and reports intent through callbacks. It imports no remote, `$app/*` module or server code, so a route and a story can both mount it. The **route** supplies real data. The **story** supplies fixtures. Every `<form>` follows the [form rule](remote.md#forms).
+Keep simple single-use screens in `+page.svelte`. When UI is reused or has branching, interaction or states worth testing in isolation, extract a **view** that renders from props and reports intent through callbacks — importing no remote, `$app/*` module or server code. The **route** supplies real data. Component tests follow [`svelte-standards`](../../svelte-standards/references/testing.md) with inline data (no `*.fixtures.ts` files). Every `<form>` follows the [form rule](remote.md#forms).
 
 ## View
 
@@ -76,79 +76,21 @@ SvelteKit reuses the page component when only `id` changes. Capturing `target` k
 
 `publishPost.pending` counts every call in flight. In a list, track pending IDs per row.
 
-## Histoire setup
+## Component test
 
-Svelte 5 and SvelteKit 3 support exists only in the 1.0 betas. Install exact versions and upgrade on purpose:
+Follow [`svelte-standards`](../../svelte-standards/references/testing.md): extract reactive logic into `.svelte.ts` unit tests first, and write a co-located `<Component>.svelte.test.ts` browser test when a view has meaningful states or interactions. Keep test data inline and typed with `satisfies` so contract changes fail the type check.
 
-```sh
-npm i -D -E histoire@1.0.0-beta.3 @histoire/plugin-svelte@1.0.0-beta.3
-npm i -D vitest@^5.1.1 @vitest/browser-playwright@^5.1.1 playwright
-npx playwright install chromium
-npx svelte-kit sync
-```
-
-Keep `vitest` and `@vitest/browser-playwright` on the same version. A matched Vitest 4 pair works from 4.1.10.
-
-`histoire.config.ts`
-
-```ts
-import { fileURLToPath } from 'node:url';
-
-import { HstSvelte } from '@histoire/plugin-svelte';
-import { defineConfig } from 'histoire';
-
-export default defineConfig({
-	plugins: [HstSvelte()],
-	setupFile: '/src/histoire.setup.ts',
-	vite: {
-		resolve: {
-			alias: [
-				// Svelte 5.60+ resolves this to an empty stub in Histoire's Node story collector.
-				{
-					find: 'svelte/internal/init-operations',
-					replacement: fileURLToPath(
-						new URL('./node_modules/svelte/src/internal/init-operations.js', import.meta.url)
-					)
-				}
-			]
-		},
-		plugins: [
-			// On Windows, story tests import "C:/..." in the browser, which needs Vite's /@fs/ prefix.
-			{
-				name: 'histoire-windows-story-import',
-				enforce: 'pre',
-				transform(code, id) {
-					if (process.platform !== 'win32' || this.environment.name !== 'client') return;
-					if (!id.includes('plugin-svelte/dist/collect/index.js')) return;
-					return code.replace(
-						/import\(\/\* @vite-ignore \*\/\s*(\w+)\.moduleId\)/,
-						"import(/* @vite-ignore */ '/@fs/' + $1.moduleId)"
-					);
-				}
-			}
-		]
-	}
-});
-```
-
-Both workarounds were verified with Histoire 1.0.0-beta.3, Svelte 5.60.2 and Vite 8.4.1. Svelte 5.59 and earlier don't need the alias. After each Histoire upgrade, remove the workarounds one at a time, and keep a removal if `npx histoire build` and `npx histoire test` still pass. Check the plugin's removal on Windows.
-
-`src/histoire.setup.ts` loads the app's global stylesheet, so stories get the real tokens and fonts:
-
-```ts
-import './routes/layout.css';
-```
-
-Add `.histoire/` to `.gitignore`.
-
-## Fixtures
-
-`src/lib/components/post.fixtures.ts`
+`src/lib/components/PostCard.svelte.test.ts`
 
 ```ts
 import type { PostView } from '#lib/schema/post.schema.ts';
 
-export const draft = {
+import { expect, it, vi } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+
+import PostCard from '#lib/components/PostCard.svelte';
+
+const draft = {
 	id: 'f197e9f4-65a2-4e65-aac6-1924177c73e9',
 	title: 'Field notes',
 	body: 'The first rain arrived before sunrise.',
@@ -156,87 +98,40 @@ export const draft = {
 	canPublish: true
 } satisfies PostView;
 
-export const published = { ...draft, published: true, canPublish: false } satisfies PostView;
-```
+const published = { ...draft, published: true, canPublish: false } satisfies PostView;
+const noop = () => {};
 
-Use fixed dates, IDs and text so screenshots stay comparable. Typing fixtures as the response contract makes a contract change fail the type check here.
+it('publishes a draft on click', async () => {
+	const onpublish = vi.fn();
+	const screen = await render(PostCard, { props: { post: draft, onpublish } });
+	const button = screen.getByRole('button', { name: 'Publish' });
 
-## Story
+	await expect.element(button).toBeEnabled();
+	await button.click();
+	expect(onpublish).toHaveBeenCalledOnce();
+});
 
-Place `<Component>.story.svelte` beside its component, with one `Hst.Variant` per visible state.
+it('blocks a second click while pending', async () => {
+	const screen = await render(PostCard, { props: { post: draft, pending: true, onpublish: noop } });
+	const button = screen.getByRole('button', { name: 'Publishing…' });
 
-`src/lib/components/PostCard.story.svelte`
+	await expect.element(button).toBeDisabled();
+});
 
-```svelte
-<script lang="ts">
-	import type { Hst as HstApi } from '@histoire/plugin-svelte';
-	import type { PostView } from '#lib/schema/post.schema.ts';
-
-	import { onTest } from 'histoire/client';
-	import { expect, it } from 'vitest';
-
-	import PostCard from '#lib/components/PostCard.svelte';
-	import { draft, published } from '#lib/components/post.fixtures.ts';
-
-	let { Hst }: { Hst: HstApi } = $props();
-	let post = $state<PostView>({ ...draft });
-
-	const long = { ...draft, title: 'Field notes from a very long season '.repeat(4) };
-	const noop = () => {};
-
-	onTest(({ canvas, variant }) => {
-		const button = () => canvas.querySelector('button');
-
-		if (variant.title === 'Draft') {
-			it('publishes on click', async () => {
-				await expect.poll(() => button()?.disabled).toBe(false);
-				button()!.click();
-				await expect.poll(() => canvas.textContent).toContain('Published');
-				expect(button()).toBeNull();
-			});
-		}
-		if (variant.title === 'Pending') {
-			it('blocks a second click', () => {
-				expect(button()?.textContent).toContain('Publishing…');
-				expect(button()?.disabled).toBe(true);
-			});
-		}
-		if (variant.title === 'Failed') {
-			it('announces the failure', () => {
-				expect(canvas.querySelector('[role=alert]')?.textContent).toContain('Connection lost');
-			});
-		}
-		if (variant.title === 'Read only') {
-			it('offers no action', () => {
-				expect(canvas.textContent).toContain('Published');
-				expect(button()).toBeNull();
-			});
-		}
+it('announces a failure', async () => {
+	const screen = await render(PostCard, {
+		props: { post: draft, failure: 'Connection lost. Try again.', onpublish: noop }
 	});
-</script>
 
-<Hst.Story title="Post/PostCard">
-	<Hst.Variant title="Draft">
-		<PostCard {post} onpublish={() => (post = { ...published })} />
-	</Hst.Variant>
-	<Hst.Variant title="Pending">
-		<PostCard post={draft} pending onpublish={noop} />
-	</Hst.Variant>
-	<Hst.Variant title="Failed">
-		<PostCard post={draft} failure="Connection lost. Try again." onpublish={noop} />
-	</Hst.Variant>
-	<Hst.Variant title="Read only">
-		<PostCard post={published} onpublish={noop} />
-	</Hst.Variant>
-	<Hst.Variant title="Long text">
-		<PostCard post={long} onpublish={noop} />
-	</Hst.Variant>
-</Hst.Story>
+	await expect.element(screen.getByRole('alert')).toHaveTextContent('Connection lost');
+});
+
+it('offers no action when read only', async () => {
+	const screen = await render(PostCard, { props: { post: published, onpublish: noop } });
+
+	await expect.element(screen.getByText('Published', { exact: true })).toBeVisible();
+	await expect.element(screen.getByRole('button', { name: 'Publish' })).not.toBeInTheDocument();
+});
 ```
 
-- Histoire's docs show `export let Hst`. Use `$props()`, because `sv` projects force runes mode. Alias the type, because a type and a prop both named `Hst` fail to parse.
-- `onTest` runs once per variant, and each test gets a fresh mount. Query through `canvas`, and poll for changes that follow an interaction.
-- Snapshots and fake timers fail inside `onTest`. Put those tests in a regular Vitest file.
-- Cover each state the component can show: default, pending, failed, read-only, empty, loading and long text. Add a right-to-left variant when the app supports an RTL locale.
-
-`npx histoire test` runs every story test. If it reports `$app/tsconfig` missing, run `npx svelte-kit sync`.
+- Run component tests with `npx vitest run`.

@@ -53,7 +53,7 @@ Run `npx sv add` and relay every prompt to the user. Present the `svelte-standar
 - `paraglide`
 - `prettier`
 - `playwright`
-- `vitest`
+- `vitest` (recommended: `unit` + `component`)
 
 Relay every sub-prompt each chosen add-on asks (Paraglide languages, Playwright/Vitest demos, etc.) through the structured question tool.
 

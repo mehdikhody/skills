@@ -1,11 +1,11 @@
 ---
 name: standards
-description: "Core working standards for every session and project across any agent harness or model: use caveman for lower read/write token usage, ask all grilling questions (grilling, grill-me, grill-with-docs) through the harness's structured question tool, use ponytail before writing code, use caveman-commit and logical non-AI-attributed commits when committing, and maintain CHANGELOG.md with Keep a Changelog 1.1.0. Auto-install any missing required skill."
+description: "Core working standards for every session: caveman voice, structured-tool grilling, ponytail before coding, caveman-commit without AI attribution, and Keep a Changelog 1.1.0."
 ---
 
 # Working standards
 
-Follow these rules in every session, regardless of platform, harness, or model. If any required companion skill (`caveman`, `caveman-commit`, `ponytail`) is not installed in the project yet, install it immediately without asking and then proceed.
+Follow these rules in every session, regardless of platform, harness, or model. If a required companion skill (`caveman`, `caveman-commit`, `ponytail`) is missing and the environment is online and writable, install it immediately without asking (otherwise tell the user what to install) and proceed.
 
 ## Token efficiency (`caveman`)
 
@@ -18,7 +18,7 @@ Use the `caveman` skill for lower read and write token usage across the session.
 
 ## Grilling (`grilling`, `grill-me`, `grill-with-docs`)
 
-Ask every grilling question through the harness's structured question tool (e.g. `AskUserQuestion`, `ask_question`, or equivalent UI prompt tool), never as a numbered list in chat. This applies to `grilling`, `grill-me`, and `grill-with-docs`. Keep the rest of the skill's flow: work the design tree in rounds, ask only frontier questions, and wait for answers before the next round.
+Ask every grilling question through the harness's structured question tool (e.g. `AskUserQuestion`, `ask_question`, or equivalent UI prompt tool), never as a numbered list in chat. If the harness has no structured question tool, ask concisely in plain chat one frontier round at a time. This applies to `grilling`, `grill-me`, and `grill-with-docs`. Keep the rest of the skill's flow: work the design tree in rounds, ask only frontier questions, and wait for answers before the next round.
 
 - Up to 4 questions per call; split a bigger frontier into consecutive calls.
 - Put the recommended answer first, with `(Recommended)` at the start or end of its label.

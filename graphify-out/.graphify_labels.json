@@ -15,10 +15,13 @@
   "13": "triage-labels.md",
   "14": "GLOSSARY.md",
   "15": "Access: identity, permissions and logging",
-  "16": "UI review",
+  "16": "RowPlay glossary and documentation index",
   "17": "Svelte frontend standards",
-  "18": "RowPlay glossary and documentation index",
-  "19": "README.md",
-  "20": "Data: tables and queries",
-  "21": "Service: operations, transactions and providers"
+  "18": "Create RowPlay macros",
+  "19": "Svelte testing",
+  "20": "UI review",
+  "21": "Service: operations, transactions and providers",
+  "22": "Svelte frontend setup",
+  "23": "UI: routes, views and component tests",
+  "24": "SvelteKit standards"
 }

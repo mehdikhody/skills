@@ -7,13 +7,17 @@ Queries answer "which rows match". Services decide whether the actor may ask.
 `src/lib/server/db/index.ts`
 
 ```ts
+import { existsSync } from 'node:fs';
+
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { z } from 'zod';
+
+if (!process.env.DATABASE_URL && existsSync('.env')) process.loadEnvFile();
 
 export const db = drizzle(z.url().parse(process.env.DATABASE_URL));
 ```
 
-Vite doesn't copy `.env` values into `process.env`. Load the file in the start command, or read the variable through the project's SvelteKit env module.
+Vite doesn't copy `.env` values into `process.env`, so loading `.env` only when `DATABASE_URL` is unset keeps `npm run dev`, `test:db` (`e2e-env.ts`), and CI (no `.env` file) all working.
 
 ## Table
 
@@ -49,7 +53,11 @@ Default to the private state. Decide what deleting a parent does for each relati
 `drizzle.config.ts`
 
 ```ts
+import { existsSync } from 'node:fs';
+
 import { defineConfig } from 'drizzle-kit';
+
+if (!process.env.DATABASE_URL && existsSync('.env')) process.loadEnvFile();
 
 export default defineConfig({
 	dialect: 'postgresql',

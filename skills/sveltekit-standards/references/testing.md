@@ -10,7 +10,7 @@ Test each behavior at the lowest layer that really decides it, then cover the wi
 | SQL filters, constraints, races, rollback | Vitest against the production database engine |
 | Reactive logic and stateful views | [Svelte tests](../../svelte-standards/references/testing.md) in Vitest (extract logic first; [UI](ui.md) example) |
 | Session, remote, refresh and persistence together | Playwright against the real app |
-| Visual and interaction quality | [UI review](ui-review.md) |
+| Visual and interaction quality | [UI review](../../svelte-standards/references/ui-review.md) |
 
 ## Policy
 
@@ -110,11 +110,11 @@ This script adds `E2E_DATABASE_URL` to `.env` if it is missing, creates the data
 
 ```ts
 import { execSync } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync } from 'node:fs';
 
 import postgres from 'postgres';
 
-process.loadEnvFile();
+if (existsSync('.env')) process.loadEnvFile();
 
 if (!process.env.E2E_DATABASE_URL) {
 	const url = new URL(process.env.DATABASE_URL!);
@@ -141,7 +141,9 @@ execSync('npx drizzle-kit push --force', { stdio: 'inherit' });
 `test/e2e-env.ts`
 
 ```ts
-process.loadEnvFile();
+import { existsSync } from 'node:fs';
+
+if (existsSync('.env')) process.loadEnvFile();
 
 const url = new URL(process.env.E2E_DATABASE_URL!);
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
@@ -191,7 +193,7 @@ export default defineConfig({
 
 ## Database
 
-Use unique rows per test. Run competing writes for real, in a `test/*.db.ts` file:
+Use unique rows per test, and close the pool in `afterAll(() => db.$client.end())` so Vitest exits cleanly. Run competing writes for real, in a `test/*.db.ts` file:
 
 ```ts
 const results = await Promise.all([

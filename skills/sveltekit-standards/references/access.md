@@ -226,7 +226,7 @@ export const handleError = ErrorHook;
 `src/lib/server/hooks/logging.hook.ts`
 
 ```ts
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle } from '@sveltejs/kit';
 
 import { LogContext } from '#lib/server/logger.ts';
 
@@ -240,7 +240,7 @@ export const LoggingHook: Handle = ({ event, resolve }) => {
 `src/lib/server/hooks/auth.hook.ts`
 
 ```ts
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle } from '@sveltejs/kit';
 
 import { building } from '$app/env';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
@@ -263,7 +263,7 @@ export const AuthHook: Handle = async ({ event, resolve }) => {
 `src/lib/server/hooks/error.hook.ts`
 
 ```ts
-import type { HandleServerError } from '@sveltejs/kit/hooks';
+import type { HandleServerError } from '@sveltejs/kit';
 
 import { logger } from '#lib/server/logger.ts';
 
@@ -326,7 +326,7 @@ export const permissionsFor = (user: Viewer): Permissions => {
 };
 ```
 
-CASL denies whatever no rule allows. Add a resource by extending the union with another `[actions, Subject | 'name']` tuple. Build the ability per viewer and per request.
+CASL denies whatever no rule allows. Add a resource by extending the union with another `[actions, Subject | 'name']` tuple. Build the ability per viewer and per request. Keep `#lib/server/*` imports here `import type` only, and guard non-server files against value imports from `#lib/server/*` in `eslint.config.js`.
 
 ### Roles
 

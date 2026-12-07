@@ -4,6 +4,8 @@ Keep simple single-use screens in `+page.svelte`. When UI is reused or has branc
 
 ## View
 
+In the app, replace the plain `<button>` below with `shadcn-svelte`'s `Button` per `svelte-standards`.
+
 `src/lib/components/PostCard.svelte`
 
 ```svelte
@@ -37,7 +39,7 @@ Keep simple single-use screens in `+page.svelte`. When UI is reused or has branc
 </article>
 ```
 
-The server computes `canPublish`. The view shows that decision, and the service checks it again on submission.
+The server computes `canPublish`. The view shows that decision, and the service checks it again on submission. Keep the `onMount` ready-gate for `command()` buttons only; leave `<form>` submit buttons enabled so progressive enhancement still works before hydration.
 
 ## Route
 
@@ -64,12 +66,21 @@ The server computes `canPublish`. The view shows that decision, and the service 
 	}
 </script>
 
-<PostCard
-	post={await getPost(id)}
-	onpublish={publish}
-	pending={publishPost.pending > 0}
-	failure={failedId === id ? 'Could not confirm publication. Reload to check.' : undefined}
-/>
+<svelte:boundary>
+	<PostCard
+		post={await getPost(id)}
+		onpublish={publish}
+		pending={publishPost.pending > 0}
+		failure={failedId === id ? 'Could not confirm publication. Reload to check.' : undefined}
+	/>
+	{#snippet pending()}
+		<p>Loading…</p>
+	{/snippet}
+	{#snippet failed(_error, reset)}
+		<p role="alert">Could not load post.</p>
+		<button onclick={reset}>Retry</button>
+	{/snippet}
+</svelte:boundary>
 ```
 
 SvelteKit reuses the page component when only `id` changes. Capturing `target` keeps a failure on post A from appearing on post B. The message says "could not confirm" because the write may have committed before the response was lost.

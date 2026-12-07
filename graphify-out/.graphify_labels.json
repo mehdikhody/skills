@@ -5,9 +5,9 @@
   "3": "Testing",
   "4": "Setup Tauri",
   "5": "Setup project",
-  "6": "README.md",
+  "6": "Working standards",
   "7": "Domain Docs",
-  "8": "Issue tracker: Local Markdown",
+  "8": "Issue tracker: GitHub",
   "9": "Agent skills",
   "10": "Changelog",
   "11": "CLAUDE.md",
@@ -15,10 +15,10 @@
   "13": "triage-labels.md",
   "14": "GLOSSARY.md",
   "15": "Access: identity, permissions and logging",
-  "16": "UI: routes, views and stories",
+  "16": "UI review",
   "17": "Svelte frontend standards",
-  "18": "Create RowPlay macros",
-  "19": "RowPlay glossary and documentation index",
+  "18": "RowPlay glossary and documentation index",
+  "19": "README.md",
   "20": "Data: tables and queries",
-  "21": "UI review"
+  "21": "Service: operations, transactions and providers"
 }

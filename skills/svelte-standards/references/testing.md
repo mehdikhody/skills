@@ -16,24 +16,25 @@ Test `.svelte.ts` logic with `$state`, `$effect.root`, and `flushSync`. Effects 
 
 ```ts
 import { flushSync } from 'svelte';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 
 import { logger } from './logger.svelte.ts';
 
 it('tracks reactive updates', () => {
+	let count = $state(0);
+	let log!: number[];
+
 	const cleanup = $effect.root(() => {
-		let count = $state(0);
-		const log = logger(() => count);
-
-		flushSync();
-		expect(log).toEqual([0]);
-
-		count = 1;
-		flushSync();
-		expect(log).toEqual([0, 1]);
+		log = logger(() => count);
 	});
+	onTestFinished(cleanup);
 
-	cleanup();
+	flushSync();
+	expect(log).toEqual([0]);
+
+	count = 1;
+	flushSync();
+	expect(log).toEqual([0, 1]);
 });
 ```
 

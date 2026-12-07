@@ -12,8 +12,8 @@ If the project or harness has an agent configured for UI or UX review, give it t
 
 ## Connect
 
-1. Reuse a running dev server or start `npm run dev` in the background, and note the app URL (usually `http://localhost:5173/` or `https://localhost:5173/` when HTTP/2 is enabled).
-2. Open each affected route with `agent-browser` (per `svelte-standards`) or the harness's browser tool.
+1. Reuse a running dev server or start the app (`npm run dev`, or `npm run tauri dev` for Tauri) in the background, and note the app URL (usually `http://localhost:5173/` or `https://localhost:5173/` when HTTP/2 is enabled).
+2. Open each affected route with `agent-browser` or the harness's browser tool.
 
 ## Inspect
 

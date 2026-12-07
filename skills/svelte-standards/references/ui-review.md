@@ -4,7 +4,7 @@ Run this after any visible UI change. The reviewer inspects and reports. The ses
 
 ## Who reviews
 
-If the project or harness has an agent configured for UI or UX review, give it the brief below. Otherwise the current session does the review itself, with its current model.
+Run the review in a fresh subagent so screenshots stay out of the builder's context. Use the project's or harness's configured UI/UX review agent if one exists; otherwise spawn a fresh subagent on the current model. Fall back to the current session only if the harness cannot spawn subagents. Give the reviewer this brief:
 
 > Review these routes by following `<path to this file>`: `<routes and changed components>`.
 > Changed: `<one line>`. Intended result: `<one line>`.
@@ -17,9 +17,9 @@ If the project or harness has an agent configured for UI or UX review, give it t
 
 ## Inspect
 
-1. Open each changed route at 390×844 and 1280×800. Repeat in dark mode if the app has a dark theme, and in each RTL locale (checking `dir="rtl"` and `html:lang(...)` typography such as the Persian font).
-2. Inspect screenshots, layout and the accessibility tree for hierarchy, spacing, overflow, clipping, contrast, accessible names, roles and heading order.
-3. Check browser console and network output for runtime errors, hydration warnings or failed requests.
+1. Check browser console, network output, and the accessibility tree first for runtime errors, hydration warnings, failed requests, accessible names, roles, and heading order.
+2. Open each changed route at 390×844 and 1280×800 in the default theme and primary locale. Inspect screenshots and layout for hierarchy, spacing, overflow, clipping, and contrast.
+3. If the app has a dark theme or RTL locales, spot-check each on changed routes at one viewport (verifying contrast in dark mode, and `dir="rtl"` and `html:lang(...)` typography such as the Persian font in RTL). Expand to both viewports only where styling or layout differs.
 4. Check every visible state the page can reach (default, pending, failed, empty, read-only, long text). Leave hard-to-force states to Vitest component tests instead of mocking the running app.
 5. Complete the main action once by pointer and once by keyboard alone. Check focus order, visible focus, and where focus lands when a control disappears.
 
@@ -48,4 +48,4 @@ Suggest: use the destructive foreground token.
 
 Every finding names the route, state and viewport, and cites what was seen. Finish with the routes and states covered and any check that was skipped, with the reason. If there are no findings, say so and still list the coverage.
 
-The builder fixes blockers and majors, then repeats **Inspect** for the affected routes and states. Minor findings go to the user.
+The builder fixes blockers and majors, then runs a fresh reviewer pass on only the affected routes and states. Cap at 2 fix-and-reinspect passes; hand any remaining blockers, majors, and all minor findings to the user.

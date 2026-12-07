@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "skills/setup-project/SKILL.md": {
-    "mtime": 1796674234.5603452,
-    "seen": 1796674245.7943141,
-    "ast_hash": "3cd8ccc3e7570023518257826ce15228",
+    "mtime": 1796676048.9627721,
+    "seen": 1796678996.8238757,
+    "ast_hash": "71d15e709140ba46d2d0ac073faeb775",
     "semantic_hash": ""
   },
   "skills/setup-sveltekit/SKILL.md": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "skills/svelte-standards/references/ui-review.md": {
-    "mtime": 1796674703.0999236,
-    "seen": 1796674750.0546343,
-    "ast_hash": "2aa51d162c98af0d4a6cf6e8ae577b73",
+    "mtime": 1796678989.837896,
+    "seen": 1796678996.823881,
+    "ast_hash": "169ddd4986108bc55888060a49018639",
     "semantic_hash": ""
   },
   "skills/sveltekit-standards/references/live.md": {

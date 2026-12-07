@@ -55,9 +55,7 @@ Run `npx sv add` and relay every prompt to the user. Present the standards add-o
 
 For Drizzle, recommend PostgreSQL with `postgres.js`.
 
-Relay every sub-prompt each chosen add-on asks (database dialect, Docker/connection options, Paraglide languages, Playwright/Vitest/auth demos, etc.) through the structured question tool.
-
-If the user chose Drizzle and a database is ready, run `npm run db:push` (or `npx drizzle-kit push`) and relay its confirmation prompt to the user.
+Relay every sub-prompt each chosen add-on asks (database dialect, Docker/connection options, Paraglide languages, Playwright/Vitest/auth demos, etc.) through the structured question tool. Defer `npm run db:push` until step 6 configures the Drizzle tables folder (or once the first table exists).
 
 ## 4. Svelte & SvelteKit standards skills
 
@@ -67,21 +65,21 @@ Install `svelte-standards` and `sveltekit-standards` (using the same `-a <agents
 npx -y skills add mehdikhody/skills --skill svelte-standards sveltekit-standards -y
 ```
 
-Follow `svelte-standards` to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).
+Follow [`svelte-standards` setup](../svelte-standards/references/setup.md) to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).
 
 Keep installed skills and graph output out of formatting, linting, and git:
 - `.prettierignore`: add `/.agents/`, `/.claude/skills/`, `/graphify-out/`.
-- `eslint.config.js`: add `{ ignores: ['.agents/', '.claude/skills/', 'graphify-out/'] }` right after `includeIgnoreFile(gitignorePath)`.
+- `eslint.config.js`: add `{ ignores: ['.agents/', '.claude/skills/', 'graphify-out/'] }` right after `includeIgnoreFile(gitignorePath)`, and block non-type imports of `#lib/server/*` outside server files (`no-restricted-imports` with `allowTypeImports: true`) because SvelteKit's `$lib/server` guard does not check `#lib/server/*`.
 - `.gitignore`: ensure `.claude/skills/*` keeps real folders un-ignored (`!.claude/skills/graphify/`, `!.claude/skills/svelte-code-writer/`, `!.claude/skills/svelte-core-bestpractices/`).
 
 ## 5. `shadcn-svelte` and Persian font
 
-1. Run `npx -y shadcn-svelte@latest init` with preset `b1f2J64kkE` and the `#lib` subpath aliases:
+1. Run `npx -y shadcn-svelte@latest init` with preset `b1f2J64kkE` and single-quoted `#lib` subpath aliases (per `svelte-standards/references/setup.md`):
    ```sh
-   npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias "#lib" --components-alias "#lib/components" --utils-alias "#lib/utils" --hooks-alias "#lib/hooks" --ui-alias "#lib/components/ui"
+   npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias '#lib' --components-alias '#lib/components' --utils-alias '#lib/utils' --hooks-alias '#lib/hooks' --ui-alias '#lib/components/ui'
    ```
    Relay any prompt it asks (such as overwriting CSS variables in `src/routes/layout.css`) to the user through the structured question tool.
-2. If the user included `fa` in Paraglide, install and configure `vazirmatn` in `src/routes/layout.css` following `svelte-standards`.
+2. If the user included `fa` in Paraglide, install and configure `vazirmatn` in `src/routes/layout.css` following `svelte-standards/references/setup.md`.
 
 ## 6. Minimal architecture wiring
 
@@ -94,7 +92,7 @@ Apply only the base wiring required by `sveltekit-standards` — do **not** gene
    *(Install `@casl/ability` and `rate-limiter-flexible` later, when a feature first needs them.)*
 2. **Subpath imports:** Make sure `package.json` `"imports"` maps `"#lib/*"` to `"./src/lib/*"`. The skill needs no other alias.
 3. **Logger:** Create `src/lib/server/logger.ts` from the Logging section of `.agents/skills/sveltekit-standards/references/access.md`.
-4. **Drizzle tables folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/tables'`.
+4. **Drizzle tables folder (if Drizzle was added):** Point `drizzle.config.ts` at `schema: './src/lib/server/db/tables'` and guard `.env` loading (`if (!process.env.DATABASE_URL && existsSync('.env')) process.loadEnvFile();`). If a database is ready and tables exist, run `npm run db:push` and relay its confirmation prompt.
 5. **`AGENTS.md`:** Append imports for `svelte-standards` and `sveltekit-standards` alongside `standards` (never remove existing lines or Svelte MCP / graphify blocks):
    ```markdown
    @.agents/skills/svelte-standards/SKILL.md

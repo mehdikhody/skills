@@ -65,7 +65,7 @@ Install `svelte-standards` (using the same `-a <agents>` flag chosen in step 2, 
 npx -y skills add mehdikhody/skills --skill svelte-standards -y
 ```
 
-Follow `svelte-standards` to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).
+Follow [`svelte-standards` setup](../svelte-standards/references/setup.md) to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).
 
 Append `@.agents/skills/svelte-standards/SKILL.md` to `AGENTS.md` (alongside `standards`; never remove existing lines or Svelte MCP / graphify blocks).
 
@@ -82,7 +82,7 @@ Keep installed skills, graph output, and Rust build artifacts out of graphify, f
    npx -y shadcn-svelte@latest init --preset b1f2J64kkE --css src/routes/layout.css --lib-alias '$lib' --components-alias '$lib/components' --utils-alias '$lib/utils' --hooks-alias '$lib/hooks' --ui-alias '$lib/components/ui'
    ```
    Relay any prompt it asks (such as overwriting CSS variables) to the user through the structured question tool.
-2. If the user included `fa` in Paraglide, install and configure `vazirmatn` in the CSS entry file following `svelte-standards`.
+2. If the user included `fa` in Paraglide, install and configure `vazirmatn` in the CSS entry file following `svelte-standards/references/setup.md`.
 
 ## 6. Checks and commits
 

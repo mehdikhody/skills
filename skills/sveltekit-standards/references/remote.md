@@ -158,25 +158,39 @@ Recommend HTTP/2 when the host supports it. Record the answer in the project's `
 
 ### HTTP/2 setup
 
-Read [Vite's `server.https`](https://vite.dev/config/server-options#server-https) and [`@vitejs/plugin-basic-ssl`](https://github.com/vitejs/vite-plugin-basic-ssl) first. The basic development setup is:
+Browsers only use HTTP/2 over HTTPS, and Vite serves it as soon as [`server.https`](https://vite.dev/config/server-options#server-https) is set. Use one [`mkcert`](https://github.com/FiloSottile/mkcert) certificate per machine, shared by every project from `~/.certs`. Remove `@vitejs/plugin-basic-ssl` if the project has it: its self-signed certificate always triggers a browser warning.
+
+If `~/.certs/localhost.pem` and `~/.certs/localhost-key.pem` both exist, skip to the config. Otherwise install `mkcert` (`winget install FiloSottile.mkcert` or `brew install mkcert`). `mkcert -install` makes the machine trust a new certificate authority, so ask the user to run it themselves. Then create the certificate, in Bash or PowerShell:
 
 ```sh
-npm i -D @vitejs/plugin-basic-ssl
+mkdir "$HOME/.certs"  # skip if it exists
+mkcert -cert-file "$HOME/.certs/localhost.pem" -key-file "$HOME/.certs/localhost-key.pem" localhost 127.0.0.1 ::1
 ```
+
+Never copy, share or commit `localhost-key.pem` or mkcert's `rootCA-key.pem`. Anyone with the root key can impersonate any site to that machine.
 
 ```ts
 // vite.config.ts
-import basicSsl from '@vitejs/plugin-basic-ssl';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
-export default defineConfig({
-	plugins: [basicSsl(), sveltekit()]
-});
+// Shared mkcert certificate; without it the dev server stays on HTTP/1.1.
+const cert = join(homedir(), '.certs', 'localhost.pem');
+const key = join(homedir(), '.certs', 'localhost-key.pem');
+const hasCert = existsSync(cert) && existsSync(key);
+
+export default defineConfig(({ isPreview }) => ({
+	// Preview inherits `server.https`, and Playwright runs it over HTTP.
+	server: { https: hasCert && !isPreview && !process.env.VITEST ? { cert, key } : undefined },
+	plugins: [sveltekit()]
+}));
 ```
 
-Add `basicSsl()` to the existing plugins and keep the current `sveltekit(...)` options.
+Merge this into the existing config and keep its plugins and `sveltekit(...)` options.
 
-- The certificate is self-signed, so the browser shows a warning to click through. Vite recommends a trusted certificate of your own in `server.https`.
-- The dev URL becomes `https://`. Update Better Auth's base URL and trusted origins, OAuth callbacks, and Playwright's `baseURL`. Set `ignoreHTTPSErrors: true` in Playwright, both in `use` and in `webServer`.
+- The dev URL becomes `https://`, and `http://` stops answering on that port. Update `ORIGIN`, Better Auth's base URL and trusted origins, and OAuth callbacks for development.
+- Vitest and `vite preview` stay on HTTP, so Playwright keeps its `http://` `baseURL`. Those runs have the HTTP/1.1 connection limit, so check pages with many live reads on the dev server.
 - This covers development only. `adapter-node` serves HTTP/1.1, so in production put a proxy or CDN in front that speaks HTTP/2 to browsers and passes streamed responses through without buffering.
 
 Verify both environments: `performance.getEntriesByType('navigation')[0].nextHopProtocol` in the browser console must be `h2` or `h3`, and a live update must arrive immediately.

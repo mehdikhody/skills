@@ -106,7 +106,16 @@ Make the **Agent docs** commit (step 7) before going on.
    .agents/
    node_modules/
    ```
-6. `graphify update .` builds the first graph (AST only, no API cost) in `graphify-out/`. It is committed: graphify expects a committed `graph.json`.
+6. Add ephemeral `graphify-out/` artifacts to `.gitignore` (skip lines already there) so only the core graph files (`graph.json`, `GRAPH_REPORT.md`, `manifest.json`) are tracked:
+   ```gitignore
+   # graphify ephemeral/generated artifacts (keep graph.json, GRAPH_REPORT.md, manifest.json)
+   graphify-out/.rebuild.lock
+   graphify-out/cache/
+   graphify-out/20??-??-??/
+   graphify-out/graph.html
+   graphify-out/**/*.tmp
+   ```
+7. `graphify update .` builds the first graph (AST only, no API cost) in `graphify-out/`. It is committed: graphify expects a committed `graph.json`.
 
 Then make the **graphify** commit (step 7).
 
@@ -114,7 +123,7 @@ Then make the **graphify** commit (step 7).
 
 Commit following the `standards` skill (`.agents/skills/standards/SKILL.md`, installed in step 3; install it first if it's missing): `caveman-commit` messages, one commit per logical change, no AI attribution. Make one commit each for the skills (step 3), the agent docs (step 5) and graphify (step 6). Stage explicit paths, never `git add -A`, and leave out any file the user chose to leave out in step 1.
 
-The graphify post-commit hook only exists from step 6 on and rebuilds the graph in the background after each commit. After the graphify commit, wait about 10 seconds, then run `git status --short`. If the rebuild changed `graphify-out/` (often just `cache/stat-index.json`), commit only `graphify-out/` as `chore(graphify): update graphify graph`, and repeat the wait and check once. Any other leftover that the setup made is a bug in this run: report it. The user's own dirty or untracked files stay as they were.
+The graphify post-commit hook only exists from step 6 on and rebuilds the graph in the background after each commit. After the graphify commit, wait about 10 seconds, then run `git status --short`. If the rebuild changed `graphify-out/`, commit only `graphify-out/` as `chore(graphify): update graphify graph`, and repeat the wait and check once. Any other leftover that the setup made is a bug in this run: report it. The user's own dirty or untracked files stay as they were.
 
 ## 8. Report
 

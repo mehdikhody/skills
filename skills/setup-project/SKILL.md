@@ -88,7 +88,7 @@ Make the **Skills** commit (step 7) before going on.
 
 ## 5. Matt Pocock skills config
 
-Run the `setup-matt-pocock-skills` skill (installed in step 3) and let it do the configuration. Don't ask the user its questions; use these answers: local markdown issue tracker, default triage labels, single-context domain docs.
+Run the `setup-matt-pocock-skills` skill (installed in step 3) and let it do the configuration. Don't ask the user its questions; use these answers: GitHub issue tracker (with PRs as a request surface enabled in `docs/agents/issue-tracker.md`; if no GitHub remote exists yet, let `setup-matt-pocock-skills` ask for the repo URL and wire it up), default triage labels, single-context domain docs.
 
 Make the **Agent docs** commit (step 7) before going on.
 

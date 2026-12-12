@@ -7,7 +7,7 @@ description: "Svelte 5 frontend standards: shadcn-svelte UI components, cross-vi
 
 Extends [`standards`](../standards/SKILL.md) for Svelte 5 frontend work. Follow both in every session.
 
-If companion skills, `sv` add-ons, `components.json`, or `vazirmatn` (for `fa`) are missing, read [`references/setup.md`](references/setup.md).
+If companion skills, `sv` add-ons, `components.json`, or `vazirmatn` (for `fa`) are missing, read [`references/setup.md`](references/setup.md). For Storybook installation and project setup, read [`references/storybook.md`](references/storybook.md).
 
 ## 1. UI components (`shadcn-svelte` & `shadcn-svelte-extras`)
 
@@ -32,9 +32,9 @@ Apply `frontend-design`, `web-design-guidelines`, `ui-taste`, and `ios-design` a
   - Build app-shell pieces from `shadcn-svelte` components; account for `env(safe-area-inset-*)` and `viewport-fit=cover` in `src/app.html`.
 - **Visual polish & accessibility:** follow `frontend-design`, `ui-taste`, and `web-design-guidelines` for typography, spacing, color harmony, focus states, and keyboard navigation.
 
-## 3. Testing (Vitest)
+## 3. Testing and component development
 
-Follow [`references/testing.md`](references/testing.md): extract reactive logic into `.svelte.ts` modules and unit-test with `$effect.root`/`flushSync` first; write `vitest-browser-svelte` component tests (`*.svelte.test.ts`) selectively for views with real branching, interaction, or states; use `*.test.svelte` wrappers for `$bindable`, context, or snippets; keep test data inline (no `*.fixtures.ts`).
+Follow [`references/testing.md`](references/testing.md): extract reactive logic into `.svelte.ts` modules and unit-test with `$effect.root`/`flushSync` first; write `vitest-browser-svelte` component tests (`*.svelte.test.ts`) selectively for views with real branching, interaction, or states; use `*.test.svelte` wrappers for `$bindable`, context, or snippets; keep test data inline (no `*.fixtures.ts`). Use Storybook when a project has reusable components to develop them in isolation, document their APIs, and show variants and important states. Use configured visual test tooling for visual regression checks; Storybook alone is a component catalog, not a visual regression test.
 
 ## 4. UI review (`agent-browser`)
 

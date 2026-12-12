@@ -1,11 +1,11 @@
 {
-  "0": "Setup SvelteKit",
+  "0": "README.md",
   "1": "sveltekit-standards/SKILL.md",
   "2": "Remote: contracts, entry points and errors",
   "3": "Testing",
   "4": "Setup Tauri",
   "5": "Setup project",
-  "6": "Working standards",
+  "6": "Storybook for Svelte",
   "7": "Domain Docs",
   "8": "Issue tracker: GitHub",
   "9": "Agent skills",
@@ -15,13 +15,11 @@
   "13": "triage-labels.md",
   "14": "GLOSSARY.md",
   "15": "Access: identity, permissions and logging",
-  "16": "RowPlay glossary and documentation index",
-  "17": "Svelte frontend standards",
-  "18": "Create RowPlay macros",
+  "16": "Setup SvelteKit",
+  "17": "SvelteKit standards",
+  "18": "RowPlay glossary and documentation index",
   "19": "Svelte testing",
   "20": "UI review",
-  "21": "Service: operations, transactions and providers",
   "22": "Svelte frontend setup",
-  "23": "UI: routes, views and component tests",
-  "24": "SvelteKit standards"
+  "23": "UI: routes, views and component tests"
 }

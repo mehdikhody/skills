@@ -28,6 +28,7 @@ Recommended frontend add-ons via `npx sv add` (the user may add or drop any duri
 - `npx sv add prettier`
 - `npx sv add tailwindcss`
 - `npx sv add "vitest=usages:unit,component"`
+- `npx sv add storybook` (optional; see [`storybook.md`](storybook.md))
 
 Keep installed skills and graph output ignored by formatter and linter:
 - `.prettierignore`: `/.agents/`, `/.claude/skills/`, `/graphify-out/`

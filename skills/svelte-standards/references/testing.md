@@ -1,5 +1,16 @@
 # Svelte testing
 
+## Test levels
+
+| Level | Tool | What to test |
+|---|---|---|
+| Unit | Vitest | Utilities, stores, and business logic. |
+| Component | Vitest + `vitest-browser-svelte` | Component behavior, user interactions, conditional rendering, form validation, events, callbacks, and edge cases. |
+| Visual | Storybook, with visual test tooling when needed | Component appearance, variants, and important states; use a configured visual test tool for visual regression checks. |
+| E2E | Playwright | Complete user workflows. |
+
+Use Storybook when a project has reusable components. Develop components in isolation, document their APIs, and explore variants and states. Storybook complements component tests and live page review; it does not replace either.
+
 Before writing a component test, check whether you are really testing logic inside the component. Extract reactive logic into a `.svelte.ts` module and unit-test it first. Write a component test only for views with real branching, interaction, or states (skip trivial wrappers).
 
 Never create `*.fixtures.ts` files. Keep plain test data inline in each test file, typed with `satisfies` where a contract applies.

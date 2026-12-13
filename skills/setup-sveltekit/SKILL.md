@@ -59,10 +59,10 @@ Relay every sub-prompt each chosen add-on asks (database dialect, Docker/connect
 
 ## 4. Svelte & SvelteKit standards skills
 
-Install `svelte-standards` and `sveltekit-standards` (using the same `-a <agents>` flag chosen in step 1, if any):
+Install `svelte-standards`, `sveltekit-standards`, and `design-patterns-ts` (using the same `-a <agents>` flag chosen in step 1, if any):
 
 ```sh
-npx -y skills add mehdikhody/skills --skill svelte-standards sveltekit-standards -y
+npx -y skills add mehdikhody/skills --skill svelte-standards sveltekit-standards design-patterns-ts -y
 ```
 
 Follow [`svelte-standards` setup](../svelte-standards/references/setup.md) to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).

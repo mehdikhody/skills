@@ -59,10 +59,10 @@ Relay every sub-prompt each chosen add-on asks (Paraglide languages, Playwright/
 
 ## 4. `svelte-standards` skill and ignores
 
-Install `svelte-standards` (using the same `-a <agents>` flag chosen in step 2, if any):
+Install `svelte-standards` and `design-patterns-ts` (using the same `-a <agents>` flag chosen in step 2, if any):
 
 ```sh
-npx -y skills add mehdikhody/skills --skill svelte-standards -y
+npx -y skills add mehdikhody/skills --skill svelte-standards design-patterns-ts -y
 ```
 
 Follow [`svelte-standards` setup](../svelte-standards/references/setup.md) to install its required companion skills (`frontend-design`, `web-design-guidelines`, `ui-taste` & `ios-design` from `https://uizze.sh/`, `shadcn-svelte`, `agent-browser`).

@@ -1,6 +1,6 @@
 ---
 name: svelte-standards
-description: "Svelte 5 frontend standards: shadcn-svelte UI components, cross-viewport design, selective Vitest runes/component tests, and live UI review. Extends standards."
+description: "Svelte 5 frontend standards: shadcn-svelte UI components, cross-viewport design, selective Vitest runes/component tests, live UI review, and idiomatic TypeScript patterns (design-patterns-ts). Extends standards."
 ---
 
 # Svelte frontend standards
@@ -39,3 +39,7 @@ Follow [`references/testing.md`](references/testing.md): extract reactive logic 
 ## 4. UI review (`agent-browser`)
 
 After any visible UI change, run [`references/ui-review.md`](references/ui-review.md) against the running app (`npm run dev`, or `npm run tauri dev` for Tauri). Never claim a UI change works without inspecting it live.
+
+## 5. TypeScript design patterns (`design-patterns-ts`)
+
+When designing or refactoring non-trivial TypeScript modules or `.svelte.ts` reactive classes, consult [`design-patterns-ts`](../design-patterns-ts/SKILL.md) (`id: design-patterns-ts`). Prefer idiomatic TypeScript constructs (functions, closures, module-level instances) over class hierarchies, and follow `ponytail` — do not introduce a pattern until complexity earns it.

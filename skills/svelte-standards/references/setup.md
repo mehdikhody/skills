@@ -12,6 +12,7 @@ npx -y skills add https://github.com/vercel-labs/agent-skills --skill web-design
 npx -y skills add https://uizze.sh/ -y
 npx -y skills add https://github.com/huntabyte/shadcn-svelte --skill shadcn-svelte -y
 npx -y skills add https://github.com/vercel-labs/agent-browser --skill agent-browser -y
+npx -y skills add mehdikhody/skills --skill design-patterns-ts -y
 ```
 
 (`https://uizze.sh/` installs both `ui-taste` and `ios-design`.)

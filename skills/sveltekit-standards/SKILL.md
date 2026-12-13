@@ -28,7 +28,7 @@ PostgreSQL, SvelteKit 3 (`experimental.async` + `experimental.remoteFunctions`),
 | Query | `#lib/server/queries/<entity>.query.ts` | SQL, scopes, guarded writes |
 | DB | `#lib/server/db/` | Connection, tables, constraints |
 
-`#lib/*` maps to `src/lib/*` in the `package.json` `imports` field. Because SvelteKit's built-in `$lib/server` guard does not check `#lib/server/*`, enforce it with ESLint `no-restricted-imports` outside server files. Create a file when its responsibility appears.
+`#lib/*` maps to `src/lib/*` in the `package.json` `imports` field and is the only package subpath alias. Import database and service modules through `#lib/server/...`; do not define or use separate `#db` or `#services` aliases. Because SvelteKit's built-in `$lib/server` guard does not check `#lib/server/*`, enforce it with ESLint `no-restricted-imports` outside server files. Create a file when its responsibility appears.
 
 ## Build a feature
 

@@ -4,13 +4,13 @@
 		"name": "mehdikhody"
 	},
 	"metadata": {
-		"description": "My platform-agnostic agent standards and project setup skills."
+		"description": "My platform-agnostic agent skills for Svelte and SvelteKit applications."
 	},
 	"plugins": [
 		{
 			"name": "mehdikhody-skills",
 			"source": "./",
-			"description": "standards: core working rules. svelte-standards: Svelte 5 frontend standards. sveltekit-standards: layered SvelteKit features with CASL policies, UI review and tests. design-patterns-ts: GoF design patterns with idiomatic TypeScript. setup-project: bootstrap agent tooling for any project. setup-sveltekit: interactively scaffold a SvelteKit 3 app. setup-tauri: interactively scaffold a Tauri + SvelteKit app. rowplay: author browser macros and handle failed batch rows."
+			"description": "sveltekit-architecture: full-stack SvelteKit 3 and Svelte 5 architecture, backend layers, Storybook, and testing guide. svelte-shadcn-elements: 328 shadcn-svelte UI examples and intent-routed design guides."
 		}
 	]
 }

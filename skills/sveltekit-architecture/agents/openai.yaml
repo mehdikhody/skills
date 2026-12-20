@@ -1,0 +1,4 @@
+interface:
+  display_name: "SvelteKit Architecture"
+  short_description: "Design, implement, test, and review SvelteKit applications"
+  default_prompt: "Use $sveltekit-architecture to design or implement a full-stack SvelteKit feature with clear server boundaries, secure operations, maintainable UI, and appropriate tests."

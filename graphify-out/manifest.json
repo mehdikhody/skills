@@ -1,14 +1,14 @@
 {
   ".claude-plugin/marketplace.json": {
-    "mtime": 1797197524.651786,
-    "seen": 1797197726.2832818,
-    "ast_hash": "435a44fc980a8f49ce9f8b8be28f0c61",
+    "mtime": 1797726901.1879916,
+    "seen": 1797726936.4054499,
+    "ast_hash": "a072bea1b494163705402a6cb44d4be8",
     "semantic_hash": ""
   },
   ".claude-plugin/plugin.json": {
-    "mtime": 1797197524.7291331,
-    "seen": 1797197726.283285,
-    "ast_hash": "4d26f99d39457b8dc4212245a1c8ad83",
+    "mtime": 1797726901.2644575,
+    "seen": 1797726936.405454,
+    "ast_hash": "89e9f6ccdd481f0533d0781dd89b7cd6",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797197524.5661194,
-    "seen": 1797197726.2832932,
-    "ast_hash": "8dc72644115807c1e86f2916078839ff",
+    "mtime": 1797726901.096495,
+    "seen": 1797726936.4056394,
+    "ast_hash": "bcdc0cba18ee55836c1a9a89681f0a70",
     "semantic_hash": ""
   },
   "docs/agents/domain.md": {
@@ -77,154 +77,2266 @@
     "ast_hash": "d7e50dac17098ccade780750b97517a1",
     "semantic_hash": ""
   },
-  "skills/setup-project/SKILL.md": {
-    "mtime": 1796676048.9627721,
-    "seen": 1796678996.8238757,
-    "ast_hash": "71d15e709140ba46d2d0ac073faeb775",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-01.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40546,
+    "ast_hash": "fafe1e8463beba22089d8b2de1ace0d6",
     "semantic_hash": ""
   },
-  "skills/setup-sveltekit/SKILL.md": {
-    "mtime": 1797197524.387912,
-    "seen": 1797197726.2833023,
-    "ast_hash": "10373055dbbd4149373425d0834befe2",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-02.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054608,
+    "ast_hash": "e06bbc679bfbac5d54048c2153656eaf",
     "semantic_hash": ""
   },
-  "skills/setup-tauri/SKILL.md": {
-    "mtime": 1797197524.4844346,
-    "seen": 1797197726.2833033,
-    "ast_hash": "3333962fb251c108aaac1ad32633bcb8",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-03.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054615,
+    "ast_hash": "1d2a8c8d7dd00bc64614286521c6be2b",
     "semantic_hash": ""
   },
-  "skills/standards/SKILL.md": {
-    "mtime": 1796674725.6006114,
-    "seen": 1796674750.0546315,
-    "ast_hash": "2cac2e4cefc8ddeb3bd6be715aed3195",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-04.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405462,
+    "ast_hash": "7192ff28859ec7761b387333e1d3b1da",
     "semantic_hash": ""
   },
-  "skills/svelte-standards/SKILL.md": {
-    "mtime": 1797197524.2182744,
-    "seen": 1797197726.2833045,
-    "ast_hash": "247efe131ba165357c624bb8e6d0526d",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-05.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054627,
+    "ast_hash": "bf317b67557c83866d751cffa6dbff88",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/SKILL.md": {
-    "mtime": 1797070828.4653847,
-    "seen": 1797074597.4195495,
-    "ast_hash": "ed21b6f1e98379be4b84d5cfcbcde32d",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-06.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054632,
+    "ast_hash": "60235e0f768fa0c521d76400c7a8b54e",
     "semantic_hash": ""
   },
-  "skills/rowplay/SKILL.md": {
-    "mtime": 1796464950.9177282,
-    "seen": 1796465070.450273,
-    "ast_hash": "b7f846df2c90c05ccad780d25f0e8a38",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-07.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054637,
+    "ast_hash": "1bb729264a60162eb6143e8a60bfde57",
     "semantic_hash": ""
   },
-  "skills/rowplay/references/failed-rows.md": {
-    "mtime": 1796464695.3299086,
-    "seen": 1796464697.9791312,
-    "ast_hash": "1362c4d11345ccb7dcd6a6ec8c0e974e",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-08.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054644,
+    "ast_hash": "7bc8307832cd3269e8c042b2c245355e",
     "semantic_hash": ""
   },
-  "skills/rowplay/references/rowplay-reference.md": {
-    "mtime": 1796464950.912707,
-    "seen": 1796465070.4502752,
-    "ast_hash": "d1bee14b274cfeded247847e09d525e5",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-09.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405465,
+    "ast_hash": "7177c44d7f352d9182a96cc86d85b3a8",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/agents/openai.yaml": {
-    "mtime": 1796672869.9704492,
-    "seen": 1796672900.2672405,
-    "ast_hash": "6404207235480cedf21f17654149d6da",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-10.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054656,
+    "ast_hash": "cf6bb1c8673ce36fd7d2d3e658284ee5",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/access.md": {
-    "mtime": 1796674674.027786,
-    "seen": 1796674750.0546362,
-    "ast_hash": "050cfb2e1fc19a4fae3645e640753782",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-11.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405466,
+    "ast_hash": "ea96b4b6466da5c5eadd26b4dc9f8b8a",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/data.md": {
-    "mtime": 1796674674.0386283,
-    "seen": 1796674750.054637,
-    "ast_hash": "4626157a740c7b99a10eba2b1233ac4b",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-12.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054666,
+    "ast_hash": "01d72b6e33712573b6aa5682d8795698",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/remote.md": {
-    "mtime": 1796674674.0055768,
-    "seen": 1796674750.0546381,
-    "ast_hash": "f6fb7c1a7a517587ebc0f07f8c4abf6a",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-13.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405467,
+    "ast_hash": "a37a6af41daab583541b5cc9c52414d7",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/service.md": {
-    "mtime": 1796586717.697957,
-    "seen": 1796591109.1751862,
-    "ast_hash": "6d54c0c62d9a17b1476ee566378f2f2c",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-14.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054677,
+    "ast_hash": "6dc72a83cd939d27ff2c1bebce1d5982",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/testing.md": {
-    "mtime": 1796674703.0749261,
-    "seen": 1796674750.0546396,
-    "ast_hash": "0a10ab2328389a2da7c2a91745cee74a",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-15.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054682,
+    "ast_hash": "16ad0de9502835ecc906d60781c23d38",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/ui.md": {
-    "mtime": 1796674674.060184,
-    "seen": 1796674750.05464,
-    "ast_hash": "825542f668b8f490fc4c18ac3a5f1706",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-16.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054687,
+    "ast_hash": "aea2d2dc0454f9a1c8b26a39d035aa08",
     "semantic_hash": ""
   },
-  "skills/svelte-standards/references/testing.md": {
-    "mtime": 1797074592.2769551,
-    "seen": 1797074597.4195478,
-    "ast_hash": "57eeb8ba5afd6f0eb7c84cb805c1a23c",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-17.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054692,
+    "ast_hash": "668c7d140015dd33e59bf5b1542e1992",
     "semantic_hash": ""
   },
-  "skills/svelte-standards/references/setup.md": {
-    "mtime": 1797197524.300332,
-    "seen": 1797197726.283305,
-    "ast_hash": "5c4a628c6040ea21d07e69eb1165cd9f",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-18.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054697,
+    "ast_hash": "1919f93df5c35b772d502d90ee6b5d76",
     "semantic_hash": ""
   },
-  "skills/svelte-standards/references/ui-review.md": {
-    "mtime": 1796678989.837896,
-    "seen": 1796678996.823881,
-    "ast_hash": "169ddd4986108bc55888060a49018639",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-19.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054704,
+    "ast_hash": "1d57d84e463e4d4f112534100e55c514",
     "semantic_hash": ""
   },
-  "skills/sveltekit-standards/references/live.md": {
-    "mtime": 1796674703.0874214,
-    "seen": 1796674750.0546377,
-    "ast_hash": "03252b8358402e77b180e0b62365e3a8",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-20.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054706,
+    "ast_hash": "0c8e459580dd25fdd0cd88cbf11e0d0e",
     "semantic_hash": ""
   },
-  "skills/svelte-standards/references/storybook.md": {
-    "mtime": 1797075127.3578317,
-    "seen": 1797075133.8965242,
-    "ast_hash": "d25cc13ea5bf49c2e24e8d762ec38872",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-21.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054716,
+    "ast_hash": "38d93222ba697fdb9d1cfe305e8255cc",
     "semantic_hash": ""
   },
-  "skills/design-patterns-ts/SKILL.md": {
-    "mtime": 1797197457.1334207,
-    "seen": 1797197726.2832966,
-    "ast_hash": "c42dbf1d3c020c540bd78d1fb396bd6f",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-22.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405472,
+    "ast_hash": "833196adbca6f69a8c8926ef27fd1914",
     "semantic_hash": ""
   },
-  "skills/design-patterns-ts/references/behavioral.md": {
-    "mtime": 1797197492.9746466,
-    "seen": 1797197726.2832973,
-    "ast_hash": "238245369c5a83ea2e79935b50a14756",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-23.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054725,
+    "ast_hash": "fcf65066af7058452f302a63ad775761",
     "semantic_hash": ""
   },
-  "skills/design-patterns-ts/references/creational.md": {
-    "mtime": 1797197469.2525537,
-    "seen": 1797197726.2832978,
-    "ast_hash": "6527d6a1f02b2867f81e3cf64193ad07",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-24.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405473,
+    "ast_hash": "ffebf6e33ad68753261fb30b954e9b94",
     "semantic_hash": ""
   },
-  "skills/design-patterns-ts/references/structural.md": {
-    "mtime": 1797197486.6161869,
-    "seen": 1797197726.2832983,
-    "ast_hash": "3b9b1156c89d4fadde4d907a7d70d734",
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-25.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054737,
+    "ast_hash": "6b57bad0af3a2f7fc494f5fbc9f9abaa",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-26.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405474,
+    "ast_hash": "fa5132ea36197f45da8404af28b0d3b5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-27.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405475,
+    "ast_hash": "9fbb191ba6ef5b6c497640516133c1cc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-28.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054754,
+    "ast_hash": "86040c0c6de8ebb1d70491b99cbcc1fd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-29.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054759,
+    "ast_hash": "7f230e51fb90d43c9a6c5ae93c763f62",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-30.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054763,
+    "ast_hash": "13bb6eaba8abfa504cca6b865c17d080",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-31.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054773,
+    "ast_hash": "d954a9f16cf2a92413ab5fbb1d8f77e4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/calendar-32.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405478,
+    "ast_hash": "53521eaf41859b516e6ae643e5cf6247",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-axes.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054785,
+    "ast_hash": "4bd345ad81a72a0b4d803dba6beb8503",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-default.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405479,
+    "ast_hash": "540b3879f11bb0e9db94b5223c5ec514",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-gradient.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054794,
+    "ast_hash": "5fe0141264e6e398b17933a433556dbb",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-icons.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40548,
+    "ast_hash": "06268c3589b71610f5f1859cea87a8a6",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-interactive.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054804,
+    "ast_hash": "85d3aa85b0e427df6db048d5c892f774",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-legend.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405481,
+    "ast_hash": "90a21f6f1d7228851f378f8c2bff9d7c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-linear.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054816,
+    "ast_hash": "6a2014eb4b6766bab04161e95e5dd8aa",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-stacked-expand.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405482,
+    "ast_hash": "8ea403709eb1e882c0956c74a7b3b9cd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-stacked.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054828,
+    "ast_hash": "b50a81f761c19621a17ee6a7f6160c42",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-area-step.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054832,
+    "ast_hash": "6145b8fd3e9f558bbbe2b566bec1c8e4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-active.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054837,
+    "ast_hash": "04814689de49b5b8b4d097e6c3264a57",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-default.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054842,
+    "ast_hash": "82059bd2434a103b551bbb383315ac28",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-horizontal.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405485,
+    "ast_hash": "64fa0981fae893950aeaf3da1c3f7f52",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-interactive.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054854,
+    "ast_hash": "00527d01a43f1b37d1d34d0536e499e3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-label-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054859,
+    "ast_hash": "6b23f9b65d0f008031907d14d7439163",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-label.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054863,
+    "ast_hash": "a9d8c22beb5615573d08b21ad0989e8a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-mixed.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054868,
+    "ast_hash": "9717fdac6b6277a807c257583442966d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-multiple.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054873,
+    "ast_hash": "603ab9947a6fd6957c9e9160d959693f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-negative.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054878,
+    "ast_hash": "d97c20a72f403528d12bf4b2c7130645",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-bar-stacked.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054885,
+    "ast_hash": "cad1b0071686a698f2c7231f6d9c93fb",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-default.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405489,
+    "ast_hash": "57db73596a770eb0e7e76f1249a51e21",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-dots-colors.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054894,
+    "ast_hash": "0e39b6c2632ff586463a38fe321bba9b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-dots-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40549,
+    "ast_hash": "181eb208f62989cedfb28a2a148a0814",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-dots.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054904,
+    "ast_hash": "d78c859b0e25a7b3052fa204c7e62967",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-interactive.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054909,
+    "ast_hash": "bafd56e9d40a218071d32832a45b2933",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-label-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054914,
+    "ast_hash": "9fe8a3087726c887012b20db3d34fa60",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-label.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405492,
+    "ast_hash": "72dc9135164455ba3f39f6cb53ebf4c3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-linear.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054925,
+    "ast_hash": "2117d5047b65c63c527c1ee0e5f92b62",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-multiple.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054933,
+    "ast_hash": "2eabb1badd561a122bc6d86a54e5a423",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-line-step.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054937,
+    "ast_hash": "9bde02c4a4d1ccf5a38d9da763712b29",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-donut-active.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054942,
+    "ast_hash": "538dc76ac5d02c64ecef152a2d7df532",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-donut-text.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054947,
+    "ast_hash": "ff68f76717fd4b4968ae5810758427b7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-donut.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054954,
+    "ast_hash": "73bcff9184886212ff836e73b84bf1f9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-interactive.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405496,
+    "ast_hash": "0ae6ce3904ae446c6640c40c286d65cc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-label-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054964,
+    "ast_hash": "32b0faaf7485dbfbb2c647390942c859",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-label-list.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054968,
+    "ast_hash": "8be56ace0b5a0e6e858245264bc71b4d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-label.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054973,
+    "ast_hash": "250eae1bb87a982a32bdf4b1caac4b0b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-legend.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054978,
+    "ast_hash": "d33d9090fba0763e279964298d4ee365",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-separator-none.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054983,
+    "ast_hash": "b7993928c7df2040fac26122803d3536",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-simple.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405499,
+    "ast_hash": "e2feec058f83cf45d3f013f3a6dd50d8",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-pie-stacked.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4054995,
+    "ast_hash": "5049db1a18d91f4095eb7cbb69c6e5cf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-default.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055007,
+    "ast_hash": "0af08762238061522dbb48d7c020c99a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-dots.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055011,
+    "ast_hash": "74aae40e04ddc64f54c7c00e04e45a08",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-circle-fill.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055016,
+    "ast_hash": "29bf1f2c161c00cdd61a76fef711f4a5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-circle-no-lines.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055023,
+    "ast_hash": "b2ad75cbfcaf42c059114f01e3b9a098",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-circle.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055028,
+    "ast_hash": "3d7e310f361b3087aff79d5156bf33a4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055033,
+    "ast_hash": "42cd43bbbba3681a4020b475cbe775fe",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-fill.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405504,
+    "ast_hash": "2d327dede302a15fefaedd6ce2263a10",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-grid-none.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055045,
+    "ast_hash": "efeafd0e899da54d9caa10ef42f0d2fa",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-icons.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405505,
+    "ast_hash": "484e460db9eae241ae9c758021c34769",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-label-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055054,
+    "ast_hash": "60b7136a12dfdfad2a96dcab4309f6c7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-legend.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055061,
+    "ast_hash": "254b099227802fd9930f6982e9cbb015",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-lines-only.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055066,
+    "ast_hash": "df5693990ae9d2bb17c4db05247af8c3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-multiple.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405507,
+    "ast_hash": "4d97e88b251c2bdaf84f7b274c8c3c34",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radar-radius.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055076,
+    "ast_hash": "ab1e7afcb281eba1286bd95aa0d9a504",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-grid.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405508,
+    "ast_hash": "54da95f4853b9d90716627fcbfb03af9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-label.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055085,
+    "ast_hash": "609cc5114f1229f064f1d649d7e16d7e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-shape.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055095,
+    "ast_hash": "386579d25698ab9436503715221588a8",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-simple.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40551,
+    "ast_hash": "d24c8b6f4efaeb0ff84fbaae95b8316b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-stacked.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055104,
+    "ast_hash": "4d251357055cb0727a9b8f4710bb188d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-radial-text.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405511,
+    "ast_hash": "197bbdac3e7ee4aaa6a8490d1ffbc4e4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-advanced.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055114,
+    "ast_hash": "e03bf8a7df81c62e1b25d6824229a887",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-default.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055119,
+    "ast_hash": "946200bb5e4f0df693a146a25bee2d09",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-formatter.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405512,
+    "ast_hash": "83ca1b64f55e488d1eacd85ade782c51",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-icons.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055128,
+    "ast_hash": "337020c3bd746724b3fa24407066ddc1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-indicator-line.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055133,
+    "ast_hash": "8b455656031edb5f3123fe256efce67a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-indicator-none.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405514,
+    "ast_hash": "d73a65a7a544c905d18d3f7d70420cd9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-label-custom.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055145,
+    "ast_hash": "f34c4bd58f7621469d0ed5a5a422bd56",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-label-formatter.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405515,
+    "ast_hash": "54c25fd7fccceedcc0d45a99a3a131db",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/chart-tooltip-label-none.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055157,
+    "ast_hash": "fc2c1032cf53f06a6e555ad4986e2e74",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055164,
+    "ast_hash": "7b3e5fd1469b930259aaea37d7013700",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055169,
+    "ast_hash": "fbfa1e44613da560f0c9500914bb825c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/chart-area-interactive.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055173,
+    "ast_hash": "ce04630bd6662b6cc990b04befcd6e39",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-actions.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055178,
+    "ast_hash": "ab606b79ad4787d3e8c6319cdf274d37",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-cell-viewer.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055183,
+    "ast_hash": "41f9cd06ffd11c54148bc04f6ce36b79",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-checkbox.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055188,
+    "ast_hash": "0491a61a3f57a8cd798d6a3aee1946de",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-drag-handle.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055192,
+    "ast_hash": "0c3365fc5969603ff7b5f54c499e2d3f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-features.ts": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40552,
+    "ast_hash": "27fe0f0c51c5a4885cac98f2e7c65247",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-header-limit.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055204,
+    "ast_hash": "c23ba73f460319806f43b0cc029a7b65",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-header-target.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405521,
+    "ast_hash": "d08c9e6a9b286d00495d751836fff18d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-limit.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055214,
+    "ast_hash": "b5ec27f3b9cf031aeb5aad7a22feee7f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-reviewer.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055219,
+    "ast_hash": "b950e43271bccd7d3564860190f311cf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-status.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055223,
+    "ast_hash": "46b6ea8f2fab74327e4ac8894d18e39e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-target.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405523,
+    "ast_hash": "36b3797c5e552bbc137732df4bc06bbf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table-type.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055235,
+    "ast_hash": "8053dbb48e77423eee8bd5e5157a3e8b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/data-table.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405524,
+    "ast_hash": "34d9f4e4d4f9daa0a1205e44a34a1371",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/nav-documents.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055245,
+    "ast_hash": "4827ae1dd0f5e1ed341bf5756323b485",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055252,
+    "ast_hash": "60bdadbefc3fbc91b278bdd0c563db97",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/nav-secondary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055257,
+    "ast_hash": "5aa806743db8be0f109e8bab07cdb19f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055262,
+    "ast_hash": "4454db04c06d9289696a7cf9ab491f05",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/schemas.ts": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055269,
+    "ast_hash": "415ef92eedb8e98ca9a1bd6bab2bcfaa",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/section-cards.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055274,
+    "ast_hash": "00b1582be2ce1ed654a297b23a36795b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/components/site-header.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055278,
+    "ast_hash": "d2902f97ed425ebed504f0ab68569768",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/dashboard-01/data.ts": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055283,
+    "ast_hash": "addcec78ad438f97a8107483143e458a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-controlled.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405529,
+    "ast_hash": "b3a30f5f8df814f2f8615fa409a2fe04",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-footer.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055293,
+    "ast_hash": "6d7789986fe5a909747e686b9a74e98b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-group-action.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055302,
+    "ast_hash": "7d48c152d08c2d99b0733643d4407fa4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-group-collapsible.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055307,
+    "ast_hash": "cd5c996676c3aeac9f57b68bc7ccd62e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-group.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055312,
+    "ast_hash": "5386ae28987574ed755cbd0d765e7868",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-header.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405532,
+    "ast_hash": "e0e8aee44b4894d773925adbfdbd92ee",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-icon.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055324,
+    "ast_hash": "5acbbaae48494cae565eee8b62985c6c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-menu-action.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055328,
+    "ast_hash": "5506d98e409c98fff986ff9b7cb21e11",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-menu-badge.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055336,
+    "ast_hash": "33a40621a54668bd3c30f57307ae0c31",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-menu-collapsible.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405534,
+    "ast_hash": "9598a35a6a16fc50dd740ff54274aee1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-menu-sub.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055345,
+    "ast_hash": "88b073f0c24f727549b3dbf67c8bf116",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar-menu.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405535,
+    "ast_hash": "268757a8a5cb9a79566d0dee957611f8",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/demo-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055355,
+    "ast_hash": "cfbfd6e57774796073f60d05257c093c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405536,
+    "ast_hash": "8a26b7e8809ba5a43265840ac2334acb",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-01/components/login-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055364,
+    "ast_hash": "f0c08e00571e16cba39e90176b95ac5e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-02/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055371,
+    "ast_hash": "c78df7e4cc003be1f22a12de73745e87",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-02/components/login-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055376,
+    "ast_hash": "02aefc3e05c87400d6f006f689bc0db7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-03/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405538,
+    "ast_hash": "028e30713a6e662286d8121abecb5ad7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-03/components/login-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055386,
+    "ast_hash": "7c3d49725fd00283e63e7239a7fbd03d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-04/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405539,
+    "ast_hash": "2701aadf2a3f524bfa58c3ebca278dac",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-04/components/login-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055395,
+    "ast_hash": "70420ce98246b8a3082c173a77526fe3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-05/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40554,
+    "ast_hash": "fb6b275ab7c810103ad8cd2e48d7f60f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/login-05/components/login-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055407,
+    "ast_hash": "38edef27f58f01b77afcd17b5fcaa8dd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055412,
+    "ast_hash": "d336e025b99133fb8fe6305278062cf4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/appearance-settings.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055417,
+    "ast_hash": "a0f95445ba4eba07040037845cd4c3b3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/button-group-demo.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055421,
+    "ast_hash": "3471ccf9035aeb3711afd272b8191fa3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/button-group-input-group.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055426,
+    "ast_hash": "46e8c80f1fd9b8f558b0794d5bd4cf4b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/button-group-nested.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405543,
+    "ast_hash": "1bb0d44aef2a1be06c0eb9e7fb6b178c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/button-group-popover.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055436,
+    "ast_hash": "f71439ee0250c2c56720c0103de752e1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/empty-avatar-group.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055443,
+    "ast_hash": "f51b22627423ee732b5b742b5ad0d694",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/empty-input-group.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405545,
+    "ast_hash": "23723febcf8fd41e3196c2e8281fd85d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/field-choice-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055455,
+    "ast_hash": "e11a887eb72604b0601127dce2affcb1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/field-demo.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055474,
+    "ast_hash": "32b4408fbed9bd8c9ae653653cff4f70",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/field-slider.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055479,
+    "ast_hash": "ba7ecf9e6901a80e6364f96269174123",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/input-group-button.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055483,
+    "ast_hash": "9caa340bdac1581d8341d02d813946ee",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/input-group-demo.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055488,
+    "ast_hash": "549b96dfced87111b8d0662056b30247",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/input-group-textarea.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055493,
+    "ast_hash": "78692522464064d1e8b87da5e2f6f42b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/item-avatar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055498,
+    "ast_hash": "b93c71f007fb4f12c5d3de53481dbe5c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/item-demo.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055502,
+    "ast_hash": "b962d798b58757c296f5f450c0fb464f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/notion-prompt-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405551,
+    "ast_hash": "fc1d2ffe26291489f4ffa1e5f5eb5dce",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/spinner-badge.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055514,
+    "ast_hash": "f22083d8f6082d654a52786b7e937ec7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/new-components-01/components/spinner-empty.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405552,
+    "ast_hash": "c4f170d868d35fab1bf51580ce53c68e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055524,
+    "ast_hash": "f6ed7f0d12c0e6e192259df854f4183e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-01/components/otp-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055529,
+    "ast_hash": "cbed5033ac238c5973d1f3f734910aac",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-02/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055533,
+    "ast_hash": "314caea839f2e72c4dad1471d0ff6654",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-02/components/otp-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055538,
+    "ast_hash": "0408de276d7c616ca41801b13cc96edc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-03/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055543,
+    "ast_hash": "7fc6ae620114766c79c8be7ef9411596",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-03/components/otp-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405555,
+    "ast_hash": "b43ca96b301495958311bf3258d1d082",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-04/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055555,
+    "ast_hash": "4908b1a33e938db8c2b184d3969fdfc1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-04/components/otp-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405556,
+    "ast_hash": "763ef9f95ce01fd27a96796fcd4bb990",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-05/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055564,
+    "ast_hash": "2df0eb776d099e65cbb9268eaa93311f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/otp-05/components/otp-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405557,
+    "ast_hash": "387e29fb0e1076a481a84b9acd8d9f1c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055574,
+    "ast_hash": "49fdc21189f463f289875f9f33ca8a2c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-01/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405558,
+    "ast_hash": "c3036ee6b80d38514b856d1f0b19a9c7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-01/components/search-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055583,
+    "ast_hash": "c519d8a3afc5f8885ff5ba096d5a17ac",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-01/components/version-switcher.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055588,
+    "ast_hash": "83844b838aed46eeb8cccada187ffac6",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-02/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055593,
+    "ast_hash": "1f5d6166a9ab69b45f0a5229dce3d4ab",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-02/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055598,
+    "ast_hash": "637855933e25eb1603f38184028eaef9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-02/components/search-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055603,
+    "ast_hash": "c519d8a3afc5f8885ff5ba096d5a17ac",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-02/components/version-switcher.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055607,
+    "ast_hash": "53a060462013656b46262de97abfbf50",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-03/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055617,
+    "ast_hash": "4e5fddd087440c7463844975dd408e3d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-03/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405562,
+    "ast_hash": "1f70b3a7686e9dc059ce0a42dc6b78b5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-04/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055624,
+    "ast_hash": "5b22b45d281f6f2bf192047f4405dec3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-04/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055629,
+    "ast_hash": "31f1b43e709c5b2038737cc2f1cae7b6",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-05/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055634,
+    "ast_hash": "49fdc21189f463f289875f9f33ca8a2c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-05/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055638,
+    "ast_hash": "c5f2125e3962f9f4a9e8181b7b8dd3f2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-05/components/search-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055643,
+    "ast_hash": "c519d8a3afc5f8885ff5ba096d5a17ac",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-06/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405565,
+    "ast_hash": "49fdc21189f463f289875f9f33ca8a2c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-06/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055655,
+    "ast_hash": "c10d52378f3b6cdf3d4f9b6fbe98d0b7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-06/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055662,
+    "ast_hash": "9585fc4cfde5b2dcd95811a42598948b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-06/components/sidebar-opt-in-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055667,
+    "ast_hash": "a499434f17fddabc04a917d773773e5d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405567,
+    "ast_hash": "a1ef240e01262ce5d82ce43fd3badb80",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055674,
+    "ast_hash": "48205a7f0379f2634946fda1d637fb53",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405568,
+    "ast_hash": "4b6dd714ca5c98fd9140c3b91975b406",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/components/nav-projects.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055686,
+    "ast_hash": "3134f2b5f39b958e9fe3f46520e54501",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405569,
+    "ast_hash": "ce194c1bbbdc2317b3bde2c1274c8632",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-07/components/team-switcher.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055696,
+    "ast_hash": "eab72d040bce872ddcfb33ccc31ec513",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40557,
+    "ast_hash": "0a7b42a81849225bf8bdb44f39f7df08",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055707,
+    "ast_hash": "01415ed9da1a08ad71a486e374b44a15",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405571,
+    "ast_hash": "953b8776dff7209111101d9fd8fa30f5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/components/nav-projects.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055717,
+    "ast_hash": "5731768b4d6df5f1f6a64b9bfd3967df",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/components/nav-secondary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055722,
+    "ast_hash": "a984fa691e943b31b1af5fb37471bfee",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-08/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055727,
+    "ast_hash": "480614e8ee48e2e0a0c28d7abdb4a513",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-09/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055734,
+    "ast_hash": "c6f9d7a5126458389b90626680e3532c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-09/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055738,
+    "ast_hash": "2771b4eb48c5463768d4a81db29876ba",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-09/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055743,
+    "ast_hash": "18046cc68819bb01f38b114245b835ec",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055748,
+    "ast_hash": "911988eb221c78f4234b1d5eadf551dc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055755,
+    "ast_hash": "34bd2984219f431a7e9249b82b269c9c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/nav-actions.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405576,
+    "ast_hash": "1870c6f62b6deff8baf463264c4677c0",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/nav-favorites.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055765,
+    "ast_hash": "606f6254bae90b4ca7a1354a1b0dea84",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405577,
+    "ast_hash": "4888c36ef7ee3b06959a0f6381609b7a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/nav-secondary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055774,
+    "ast_hash": "b1553a5ccef999919af565edf5703615",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/nav-workspaces.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405578,
+    "ast_hash": "53081740b548fd6b26740f436810ac0b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-10/components/team-switcher.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055786,
+    "ast_hash": "b537335ad14274e74d7aef899fddd2ea",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-11/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405579,
+    "ast_hash": "7fadbdaacb3e92e454ac09652cf7f5a7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-11/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055796,
+    "ast_hash": "d631f631c60fefe3c9809d7cd1ef88b3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-12/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40558,
+    "ast_hash": "b08b779bbf8e327b65e497e4a226b80b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-12/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055803,
+    "ast_hash": "9274b263d4a74211e17f8198ded971dd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-12/components/calendars.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055808,
+    "ast_hash": "27b9180cd23f9ec2b11782bc539bd2e7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-12/components/date-picker.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055812,
+    "ast_hash": "399a3ca0eb7c107635d0bc38f1662fbf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-12/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055822,
+    "ast_hash": "a4b2ca91bb65e8351cf868e7e41d26a6",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-13/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055824,
+    "ast_hash": "f2d96692bea3b660c52812af136444ed",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-13/components/settings-dialog.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405583,
+    "ast_hash": "5a709b56376a46967dafea68ac1fb05a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-14/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055834,
+    "ast_hash": "52642c8553195c3c643e1dd6541df526",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-14/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055839,
+    "ast_hash": "43af6e5ff94487c041452f396344cc3f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055843,
+    "ast_hash": "0744e3d7df641cc790591481a4d91d5d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/calendars.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055848,
+    "ast_hash": "0cd16b4097af85f5e07607c3f1e5896a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/date-picker.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055853,
+    "ast_hash": "399a3ca0eb7c107635d0bc38f1662fbf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/nav-favorites.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405586,
+    "ast_hash": "65eda4d4b6185a47e25eeed7b133cd5c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055865,
+    "ast_hash": "b59c2027d2e9204cd08a86b6471e2f8c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/nav-secondary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405587,
+    "ast_hash": "7a437c2b7103646522e6e2b367e49c5b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055874,
+    "ast_hash": "46b8f32cf86b28b44eb39810ab84e18a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/nav-workspaces.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405588,
+    "ast_hash": "0d83421340cfd5f310f4f429de126bcc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/sidebar-left.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055884,
+    "ast_hash": "f5d4a271436d4f63d00e0c0973ba9e49",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/sidebar-right.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405589,
+    "ast_hash": "3cae1e0660f96f8c3c2ca37882790080",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-15/components/team-switcher.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055896,
+    "ast_hash": "01e6666ece9007f938f5c2f67e447df9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40559,
+    "ast_hash": "d535b7ddb111bc91875f6810d470d362",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/app-sidebar.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055905,
+    "ast_hash": "fe02d06fdb8120f1c4e70fe9849bc0df",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/nav-main.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405591,
+    "ast_hash": "ae4438da37be1f6c8dca2c5094202d80",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/nav-projects.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055915,
+    "ast_hash": "ad0fa04cfc6c7d7c67b389160a2ba42e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/nav-secondary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405592,
+    "ast_hash": "60cdec6d32a9994a41830361f845030b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/nav-user.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055927,
+    "ast_hash": "4fb1f94586011f9b7ba04b678d77d3d9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/search-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055932,
+    "ast_hash": "55800ebe2e6e859789c0865f3a02e993",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/sidebar-16/components/site-header.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055936,
+    "ast_hash": "d10f69f5fbc4046f7efc6cf038f943d8",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-01/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405594,
+    "ast_hash": "6cf21133982008329b5a2f3fb9f05cf4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-01/components/signup-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055946,
+    "ast_hash": "33a965a428ac307413bec44d3c049033",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-02/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055948,
+    "ast_hash": "51dff943ecd80eb33205668324e3d58d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-02/components/signup-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055953,
+    "ast_hash": "1e31f2d54a3379e355c69bc296171b28",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-03/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405596,
+    "ast_hash": "4668eab24efb0a764e209ca3e5943340",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-03/components/signup-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055967,
+    "ast_hash": "70fc2ebaff9f31fba664204e9efdc051",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-04/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055972,
+    "ast_hash": "f6600b2265068357a99ffe576909dc1a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-04/components/signup-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055977,
+    "ast_hash": "22992f908a36c7369f01df6b3636427a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-05/+page.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055984,
+    "ast_hash": "2926d221089cad2a09bc7c05577c21e5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/blocks/signup-05/components/signup-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055989,
+    "ast_hash": "30142bf2164dc9088c74db2ab4b9afdd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/account-access.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405599,
+    "ast_hash": "afc72d177dedad67c26f306a6d90d847",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/card-overview.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4055998,
+    "ast_hash": "a784fa4d8671aa9da03211d849d10b35",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/claimable-balance.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056005,
+    "ast_hash": "5d978337410a83ec3a6abff7d153cacd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/contribution-history.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405601,
+    "ast_hash": "ceb0cfbdf6fed7d125370763f2bf157c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/cover-art.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056015,
+    "ast_hash": "7a7de621b1ed968f667066d4eea9355a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/dividend-income.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405602,
+    "ast_hash": "01e2034214f11b61fe869923202bc4f2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/empty-connect-bank.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056025,
+    "ast_hash": "0a64c1b811872179f0993a5fa00f2ae2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/empty-distribute-track.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056032,
+    "ast_hash": "1b8f0df083775826ab503ce595a53565",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/empty-explore-catalog.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056036,
+    "ast_hash": "caa338b771a5e72f3a4db8865d3275fd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/faq.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056041,
+    "ast_hash": "56577df5411f120e8e74002f07be94d5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/front-door.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056046,
+    "ast_hash": "86ea1a78bfb51b77bde5720e62b3141b",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/index-investing.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405605,
+    "ast_hash": "e8a8aa306d14344487aad292d1a642e4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/kitchen-island.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056058,
+    "ast_hash": "1271b710a1edd041507cbabc9bd2aeb2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/loading-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056065,
+    "ast_hash": "1530bac44e58bb9c5871b3a30bb85d29",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/new-milestone.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405607,
+    "ast_hash": "3d2307c0ba6fee214667e3ed9683f932",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/notification-settings.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056075,
+    "ast_hash": "d3d94232a8d7675f6d81b8ae1ec2efb7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/payments.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405608,
+    "ast_hash": "c10165dc00729fd2f672d8e80892e481",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/payout-threshold.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056084,
+    "ast_hash": "f36920c1d404c6126196a4cbbf5579e5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/power-usage.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405609,
+    "ast_hash": "66a2812680f6d2b92dbee6252ae05db7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/preferences.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056094,
+    "ast_hash": "2a1068d8babd8d33528930c783966dd4",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/qr-connect.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40561,
+    "ast_hash": "6cdd43c28a554540778b61ab706b26dd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/receiving-method.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056106,
+    "ast_hash": "854460cc3354549cf13bc5b14c7d1a3a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/recent-transactions.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405611,
+    "ast_hash": "8adefe43d8cddc7d7ad537eaf57bd2cf",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/release-catalog.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056115,
+    "ast_hash": "fbc68289da235dec7f932e2dea12a2d9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/roller-shades.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056122,
+    "ast_hash": "5a054b190a14e41ecafc3d51d74955a3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/savings-progress.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056127,
+    "ast_hash": "1832d65db5cc521752670a11f9f9cddb",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/savings-targets.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056134,
+    "ast_hash": "1557069fdf9ff6bf23589cc656f60d7d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/sidebar-nav.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056137,
+    "ast_hash": "91cc7128a197c762b855e17358abed28",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/social-links.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056141,
+    "ast_hash": "f01d21f2c1925b14ff066295ecc84711",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/stock-performance.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056146,
+    "ast_hash": "2af93e0e67cbe6e6dd093403fe02748e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/syncing-state.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405615,
+    "ast_hash": "b17c313326f9d29e8bcf4e424ad0607f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/transfer-funds.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056158,
+    "ast_hash": "d2119448d7ce94456c746ebd8abc5263",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/cards/upcoming-payments.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056163,
+    "ast_hash": "eb7afbb4c0a63831f55f328d327054d6",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/domain-gallery/preview-02.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405617,
+    "ast_hash": "9bfda632b44e6667119ba3daba21b5cd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/activate-agent-dialog.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056175,
+    "ast_hash": "88d7ae6ac408d9a396029d3f8f25eea7",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/analytics-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405618,
+    "ast_hash": "bac7a8041d6ac78dbaae5dcd51d20a3f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/anomaly-alert.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056182,
+    "ast_hash": "5dc4569d5e6c50a6d01a3c688f18ce5f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/assign-issue.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056187,
+    "ast_hash": "82d9afae75114b6bcf6e93295820cb6a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/bar-chart-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056191,
+    "ast_hash": "7596fd2f46112574b7cf050237f2d9c0",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/bar-visualizer-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056196,
+    "ast_hash": "395d3af7919c0c9afcae4553d2a396f2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/book-appointment.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056203,
+    "ast_hash": "5e5405cb75a2703522984c4b23b4b1a2",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/codespaces-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056208,
+    "ast_hash": "2ed8f83b1444a10795cac38a220ac996",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/contributions-activity.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056213,
+    "ast_hash": "041ecb6bbb5d75dcc052148eec649178",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/contributors.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056218,
+    "ast_hash": "6db766b46a1e31195e17e1e79a789448",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/environment-variables.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056222,
+    "ast_hash": "c213f4430aa1e1d411655ceb58961704",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/feedback-form.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056227,
+    "ast_hash": "988cf6c2abb03e045ebdddc444d33989",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/file-upload.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056232,
+    "ast_hash": "8e581bd645b074ca014d5c45097d969c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/github-profile.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405624,
+    "ast_hash": "347ea9abc0daf8da40cae212b5d17c4d",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/icon-preview-grid.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056244,
+    "ast_hash": "d0b144273154444683486fa9aa72ad2a",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/invite-team.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056249,
+    "ast_hash": "d11ee42024d1a52f163a64326e070480",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/invoice.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056253,
+    "ast_hash": "98e58c09a2a0ac19fbcec7c318e71e47",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/live-waveform.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056258,
+    "ast_hash": "371c1fa559ae7ffce4a476d6ccafd6a1",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/no-team-members.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056263,
+    "ast_hash": "78f5513fbf01bd5b35e6c874ae502737",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/not-found.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056268,
+    "ast_hash": "15dc9f0838c902776246c2e35354fdc5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/observability-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056275,
+    "ast_hash": "9d99569ad53f1bc8cf5e739827b25ac3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/pie-chart-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405628,
+    "ast_hash": "d3dad0cc35dce6d5b083778e16053f71",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/report-bug.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056284,
+    "ast_hash": "bc346d42cd56b2831d392f0f021b0e30",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/shipping-address.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405629,
+    "ast_hash": "0875e9ee4a4207ae2184ec2b700d5b72",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/shortcuts.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056294,
+    "ast_hash": "b592e0e290ef2fd7569f92f9db2046c8",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/skeleton-loading.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.40563,
+    "ast_hash": "026df73650b36c23a4ec0c6801386a13",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/sleep-report.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056308,
+    "ast_hash": "6ab17992536be42133e4bf7c26043cdc",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/style-overview.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.405631,
+    "ast_hash": "ca021e9799cff3f73973bde40bb8f449",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/typography-specimen.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056318,
+    "ast_hash": "f542c7c6e484cc53f76f583ba435e35f",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/ui-elements.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056323,
+    "ast_hash": "35738a73baf14286587971f8b2d5d5e5",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/usage-card.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056327,
+    "ast_hash": "f734a6ad450c8baf088cff317e8dcfea",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/visitors.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056332,
+    "ast_hash": "08ca2d7c1f47f73cdf2ad1cd4c278c9c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/cards/weekly-fitness-summary.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056337,
+    "ast_hash": "29501c1f07cc78e9424b6cb95b99f985",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/examples/gallery/preview.svelte": {
+    "mtime": 1797443626.0,
+    "seen": 1797726936.4056344,
+    "ast_hash": "40c5415a707e00ceb21aa183c6ff10d9",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/README.md": {
+    "mtime": 1797717183.0,
+    "seen": 1797726936.405642,
+    "ast_hash": "4f244c42188052f1efb37db7ccca10ab",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/SKILL.md": {
+    "mtime": 1797717204.0,
+    "seen": 1797726936.4056478,
+    "ast_hash": "2d2c630afa4fac460445269e65be5dc0",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/calendars-and-scheduling.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056485,
+    "ast_hash": "5377cc606f50465feaa8a29125904da3",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/charts-and-data-visualization.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.405649,
+    "ast_hash": "045b46bb8c5389b6512483a9af295e0c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/dashboards-and-data.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056494,
+    "ast_hash": "009924dc1978a176fbcaccbf1415319e",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/design-system.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056501,
+    "ast_hash": "c7a70e1ec4afad6507f2c2bdf96bfb77",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/domain-experiences.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056506,
+    "ast_hash": "6151b36cea44a3884d8f89ed0a37f8fd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/example-index.md": {
+    "mtime": 1797717183.0,
+    "seen": 1797726936.405651,
+    "ast_hash": "e31dea36908468889fdae1e97e1ece89",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/forms-and-authentication.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056518,
+    "ast_hash": "e07a92d2bf99b74ad06637c95c5dda8c",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/general-ui-cards.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056523,
+    "ast_hash": "38510e5ee02f05c030faeab929b85b80",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/implementation-notes.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056528,
+    "ast_hash": "8e51a7f1155a8bfc7539c2c7becd5132",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/navigation-and-layout.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056535,
+    "ast_hash": "7b27e64a3f5cca3d284784072342aca0",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/new-component-demos.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.405654,
+    "ast_hash": "d8d2b4e6b897810985009bf82d2aacfd",
+    "semantic_hash": ""
+  },
+  "skills/svelte-shadcn-elements/references/states-feedback-and-errors.md": {
+    "mtime": 1797717182.0,
+    "seen": 1797726936.4056544,
+    "ast_hash": "01e1ab799f71c0d0c73de88d22a1436e",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/SKILL.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056547,
+    "ast_hash": "ca68854f8477069ba128ad8134dc1a65",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/agents/openai.yaml": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056556,
+    "ast_hash": "f91664283b0cc795100e94f3cbd38c79",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/architecture.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.405656,
+    "ast_hash": "dc501d72258c2513e7b6ed09c176b336",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/authentication.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056566,
+    "ast_hash": "b935872bebe1c6d5193ca4a9ab2a3a5c",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/authorization.md": {
+    "mtime": 1797726437.0,
+    "seen": 1797726936.405657,
+    "ast_hash": "97aca98d56ca6d7e722a9bc6a21d689d",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/backend-testing.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056575,
+    "ast_hash": "b3dc849fcf11ed9420e199416d78223c",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/backend.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.405658,
+    "ast_hash": "5dbea4a17022f6da497a48eeb0a8c39f",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/component-testing.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056587,
+    "ast_hash": "92429c96634008db5d94e9ea15580935",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/components.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056592,
+    "ast_hash": "c2493cb31bb61c7ad9a9dd3d7b321358",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/database.md": {
+    "mtime": 1797718786.0,
+    "seen": 1797726936.4056597,
+    "ast_hash": "679c035141b0c4caf9d188da47b2e923",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/deployment.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056602,
+    "ast_hash": "169f8329af62876cf3ac65c4ca71889f",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/design-system.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056606,
+    "ast_hash": "e8179c9a4ffc61378d4d86e387eb99a3",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/drag-and-drop.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.405661,
+    "ast_hash": "370457f962a668b097954e002f627780",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/e2e-testing.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056616,
+    "ast_hash": "47599cddb3ab7602ec4132457719459c",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/error-handling.md": {
+    "mtime": 1797718770.0,
+    "seen": 1797726936.4056623,
+    "ast_hash": "2ba7848eb67353613ad032491debcf8b",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/forms.md": {
+    "mtime": 1797718740.0,
+    "seen": 1797726936.4056628,
+    "ast_hash": "201e51de7a4c8166f0f868af8b7c023e",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/hooks.md": {
+    "mtime": 1797726373.0,
+    "seen": 1797726936.405663,
+    "ast_hash": "a42777015f4f20823da41168b3c0d1af",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/integrations.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056635,
+    "ast_hash": "35907b6163b614169479ff8e698a011d",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/layouts.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.405664,
+    "ast_hash": "cdef0f6e9d5d113cc5a329b7ea6b3ecd",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/logging.md": {
+    "mtime": 1797726426.0,
+    "seen": 1797726936.4056644,
+    "ast_hash": "af84bd304033ada9223785ba0e21110f",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/navigation-state.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.405665,
+    "ast_hash": "cbf7d411c9e5312dc246a6d766ace496",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/notifications.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.4056656,
+    "ast_hash": "a0ff19232d0843adbc6c1167148d48ff",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/observability.md": {
+    "mtime": 1797726306.0,
+    "seen": 1797726936.405666,
+    "ast_hash": "ca1d2a62d4e60c454a9f1a2d11aee201",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/pages.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056666,
+    "ast_hash": "8b5068ef983705c0daf34e3a7e966be3",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/project-setup.md": {
+    "mtime": 1797726373.0,
+    "seen": 1797726936.405667,
+    "ast_hash": "1b402fff5e95c48d488c67162af68b49",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/rate-limiting.md": {
+    "mtime": 1797726306.0,
+    "seen": 1797726936.4056673,
+    "ast_hash": "25d8103fbdda134e0bb9523644cdec96",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/realtime.md": {
+    "mtime": 1797718740.0,
+    "seen": 1797726936.4056678,
+    "ast_hash": "bd61d1dd8e980c495b0bc45c3db759d0",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/remote-functions.md": {
+    "mtime": 1797718740.0,
+    "seen": 1797726936.4056683,
+    "ast_hash": "bd7a4412ed4662574e3c13ff8a96993f",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/routing.md": {
+    "mtime": 1797726306.0,
+    "seen": 1797726936.405669,
+    "ast_hash": "d50ba4c4403205d9b66a18b1be2b11c1",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/state-management.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056695,
+    "ast_hash": "aedae730f0ba099c8eb986c1646b3dfd",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/storage.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.40567,
+    "ast_hash": "b66ca4c4627c9b84d5a545c109edc36d",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/storybook.md": {
+    "mtime": 1797726401.0,
+    "seen": 1797726936.4056704,
+    "ast_hash": "bee2c6678f2822876df988d477584576",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/typescript-and-contracts.md": {
+    "mtime": 1797718696.0,
+    "seen": 1797726936.405671,
+    "ast_hash": "8ab4c1c7fe7aa3fc4403d956dece34f9",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/ui-review.md": {
+    "mtime": 1797726265.0,
+    "seen": 1797726936.4056714,
+    "ast_hash": "646ccdbcdb7e131396cfe21e20e5bf0f",
+    "semantic_hash": ""
+  },
+  "skills/sveltekit-architecture/references/utility-libraries.md": {
+    "mtime": 1797726412.0,
+    "seen": 1797726936.4056718,
+    "ast_hash": "914c41351734b05e173afd8dd5b68e44",
     "semantic_hash": ""
   }
 }
